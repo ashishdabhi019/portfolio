@@ -25,7 +25,7 @@ const ACCENT_COLORS = [
   { label: "Orange", hex: "#F97316" },
   { label: "Purple", hex: "#7F61F4" },
   { label: "Cyan", hex: "#2AD4ED" },
-  { label: "Lime", hex: "#C5F337" },
+  { label: "Green", hex: "#03A062" },
   { label: "Red", hex: "#C71C34" },
 ];
 

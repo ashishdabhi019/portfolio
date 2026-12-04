@@ -3,7 +3,8 @@
    Matches the site's light (#F5F1EE) & dark (#07080b) token system
    ═══════════════════════════════════════════════════════════════════════ */
 
-.wp-page {
+.wp-page,
+.wp-modal-backdrop {
   --wp-bg: #07080b;
   --wp-surface: #0e1017;
   --wp-surface-2: #151822;
@@ -20,12 +21,15 @@
   --wp-filter-active-bg: #ffffff;
   --wp-filter-active-ink: #07080b;
   --wp-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.55);
+}
 
+.wp-page {
   background-color: var(--wp-bg);
   color: var(--wp-ink);
 }
 
-[data-theme="light"] .wp-page {
+[data-theme="light"] .wp-page,
+[data-theme="light"] .wp-modal-backdrop {
   --wp-bg: #f5f1ee;
   --wp-surface: #ffffff;
   --wp-surface-2: #ede8e3;
@@ -35,8 +39,8 @@
   --wp-ink: #0b0c10;
   --wp-ink-muted: rgba(11, 12, 16, 0.66);
   --wp-ink-subtle: rgba(11, 12, 16, 0.44);
-  --wp-border: rgba(11, 12, 16, 0.08);
-  --wp-border-strong: rgba(11, 12, 16, 0.22);
+  --wp-border: rgba(11, 12, 16, 0.09);
+  --wp-border-strong: rgba(11, 12, 16, 0.2);
   --wp-pill-bg: rgba(255, 255, 255, 0.88);
   --wp-pill-ink: #111318;
   --wp-filter-active-bg: #0b0c10;
@@ -1247,13 +1251,14 @@
 }
 
 .wp-modal-btn__gh {
-  width: 24px;
-  height: 24px;
+  width: 19px;
+  height: 19px;
   flex-shrink: 0;
   opacity: 1;
 }
 
 .wp-modal-btn__icon {
+  box-sizing: border-box;
   position: relative;
   width: 32px;
   height: 32px;
@@ -1305,15 +1310,26 @@
 }
 
 .wp-modal-btn--secondary {
-  padding-left: 12px;
-  background: transparent;
+  padding-left: 16px;
+  background: rgba(255, 255, 255, 0.045);
   color: inherit;
   border: 1px solid var(--wp-border-strong, rgba(255, 255, 255, 0.2));
 }
 
+[data-theme="light"] .wp-modal-btn--secondary {
+  background: #f6f3ef;
+  border-color: rgba(11, 12, 16, 0.16);
+}
+
 .wp-modal-btn--secondary .wp-modal-btn__icon {
-  background: rgba(128, 128, 128, 0.14);
+  background: rgba(255, 255, 255, 0.1);
   color: currentColor;
+}
+
+[data-theme="light"] .wp-modal-btn--secondary .wp-modal-btn__icon {
+  background: #ffffff;
+  border: 1px solid rgba(11, 12, 16, 0.1);
+  box-shadow: 0 2px 6px -2px rgba(11, 12, 16, 0.12);
 }
 
 .wp-modal-btn--secondary:hover {
@@ -1323,6 +1339,7 @@
 
 .wp-modal-btn--secondary:hover .wp-modal-btn__icon {
   background: var(--accentColor, #f97316);
+  border-color: transparent;
   color: #0b0c10;
 }
 
@@ -1465,18 +1482,24 @@
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
+    padding-top: 16px;
   }
 
   .wp-modal-btn {
     width: 100%;
-    height: 46px;
-    padding: 0 7px 0 16px;
+    height: 48px;
+    padding: 0 8px 0 18px;
     justify-content: space-between;
     font-size: 13.5px;
   }
 
   .wp-modal-btn--secondary {
-    padding-left: 12px;
+    padding-left: 18px;
+  }
+
+  .wp-modal-btn__gh {
+    width: 18px;
+    height: 18px;
   }
 }
 
