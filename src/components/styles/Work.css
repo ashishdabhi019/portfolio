@@ -147,6 +147,9 @@
   height: clamp(500px, 72vh, 640px);
   border-radius: 36px;
   overflow: hidden;
+  isolation: isolate;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -182,6 +185,10 @@
 /* ONLY ZOOM IMAGE ON HOVER (NO card rise, NO orange border) */
 .work-card:hover .work-card-img {
   transform: scale(1.06);
+}
+
+.work-card:hover .wp-mockup {
+  transform: scale(1.035);
 }
 
 /* Subtle bottom vignette gradient — preserves full image visibility while keeping text legible */

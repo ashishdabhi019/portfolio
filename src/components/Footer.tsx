@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { MdArrowOutward } from "react-icons/md";
 import "./styles/Footer.css";
@@ -39,6 +40,8 @@ const SplitText = ({
 };
 
 const Footer = () => {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [showModal, setShowModal] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
   const ctaTitleRef = useRef<HTMLHeadingElement>(null);
@@ -54,6 +57,13 @@ const Footer = () => {
   const handleScrollToForm = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     e.stopPropagation();
+
+    if (pathname === "/work" || pathname.startsWith("/work/")) {
+      navigate("/", {
+        state: { skipLoader: true, scrollTo: "#contact-form" },
+      });
+      return;
+    }
 
     const lenis = (window as any).__lenisInstance || (window as any).lenis;
     if (lenis && typeof lenis.scrollTo === "function") {

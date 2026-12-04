@@ -286,8 +286,15 @@
   color: var(--accentColor, #F97316);
 }
 
-/* Responsive adjustments — strictly for mobile / tablet screens */
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) and (min-width: 768px) {
+  .footer-cta-block,
+  .footer-cta-section {
+    padding: 88px 0 56px;
+  }
+}
+
+/* Responsive adjustments — strictly for mobile screens (< 768px; iPad 768px keeps 3-line layout) */
+@media only screen and (max-width: 767px) {
   .footer-cta-block,
   .footer-cta-section {
     padding: 90px 0 60px;

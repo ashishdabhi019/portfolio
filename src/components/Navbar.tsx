@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import "./styles/Navbar.css";
 import { applyCursorAccent } from "../utils/cursor";
 
@@ -29,6 +30,9 @@ const ACCENT_COLORS = [
 ];
 
 const Navbar = () => {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isWorkPage = pathname === "/work" || pathname.startsWith("/work/");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [overlayRendered, setOverlayRendered] = useState(false);
@@ -206,6 +210,7 @@ const Navbar = () => {
         ticking.current = false;
       });
     };
+    setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -279,6 +284,23 @@ const Navbar = () => {
     const lenis = (window as any).__lenisInstance || (window as any).lenis;
     if (lenis && typeof lenis.start === "function") {
       lenis.start();
+    }
+    if (isWorkPage) {
+      if (href === "#work") {
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 1.1 });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
+      }
+      navigate("/", {
+        state: {
+          skipLoader: true,
+          scrollTo: href === "#" ? undefined : href,
+        },
+      });
+      return;
     }
     if (href === "#") {
       if (lenis) {
@@ -398,11 +420,14 @@ const Navbar = () => {
           {/* ── CENTRE: nav links (desktop/tablet ≥ 769px) ────── */}
           <div className="nf-links-wrapper" data-cursor="disable">
             <ul className="nf-links" role="list">
-              {NAV_LINKS.map(({ label, href }) => (
+              {NAV_LINKS.map(({ label, href }) => {
+                const isActive = isWorkPage && label === "Work";
+                return (
                 <li key={label}>
                   <a
                     href={href}
-                    className="nf-links__item"
+                    className={`nf-links__item ${isActive ? "is-active" : ""}`}
+                    aria-current={isActive ? "page" : undefined}
                     data-cursor="disable"
                     onClick={(e) => {
                       e.preventDefault();
@@ -420,7 +445,8 @@ const Navbar = () => {
                     <span className="nf-sr-only">{label}</span>
                   </a>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
 

@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useLocation } from "react-router-dom";
 import Loading from "../components/LoadingCharacter";
 
 interface LoadingType {
@@ -18,8 +19,30 @@ interface LoadingType {
 export const LoadingContext = createContext<LoadingType | null>(null);
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [loading, setLoading] = useState(0);
+  const location = useLocation();
+  const [skipInitialLoader] = useState(() => {
+    if (typeof window === "undefined") return false;
+    const navState = location.state as {
+      skipLoader?: boolean;
+      scrollTo?: string;
+    } | null;
+    let returningFromWork = false;
+    try {
+      returningFromWork =
+        sessionStorage.getItem("ad_return_from_work") === "1";
+    } catch {
+      returningFromWork = false;
+    }
+    return Boolean(
+      navState?.skipLoader ||
+        navState?.scrollTo ||
+        window.location.hash ||
+        returningFromWork,
+    );
+  });
+  const skipLoaderRef = useRef(skipInitialLoader);
+  const [isLoading, setIsLoading] = useState(!skipInitialLoader);
+  const [loading, setLoading] = useState(skipInitialLoader ? 100 : 0);
   const hasRealProgress = useRef(false);
 
   const setLoadingIntercepted = useCallback((value: number | ((prev: number) => number)) => {
@@ -44,7 +67,19 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
       document.documentElement.setAttribute("data-theme", theme);
       document.documentElement.setAttribute("data-theme-setting", saved);
       document.documentElement.style.colorScheme = theme;
-    } catch {}
+    } catch (err) {
+      void err;
+    }
+
+    try {
+      sessionStorage.removeItem("ad_return_from_work");
+    } catch (err) {
+      void err;
+    }
+
+    if (skipLoaderRef.current) {
+      return;
+    }
 
     let fallbackInterval: ReturnType<typeof setInterval> | null = null;
     let pct = 0;
@@ -139,7 +174,9 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
   return (
     <LoadingContext.Provider value={value as LoadingType}>
       {isLoading && <Loading percent={loading} />}
-      <main className="main-body">{children}</main>
+      <main className={isLoading ? "main-body" : "main-body main-active"}>
+        {children}
+      </main>
     </LoadingContext.Provider>
   );
 };

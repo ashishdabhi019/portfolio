@@ -4,8 +4,12 @@
   <meta charset="UTF-8" />
   <title>Ashish Dabhi | AI/ML Engineer</title>
   <script type="text/javascript">
-    // On refresh of any sub-route (e.g. /greo), redirect to home page
-    window.location.replace('/');
+    // Preserve SPA path & hash cleanly on GitHub Pages refresh (decoded by index.html)
+    (function () {
+      var l = window.location;
+      var p = l.pathname + l.search;
+      l.replace('/?p=' + encodeURIComponent(p) + l.hash);
+    })();
   </script>
 </head>
 <body></body>

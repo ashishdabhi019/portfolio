@@ -1,4 +1,5 @@
-import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
+import { lazy, PropsWithChildren, Suspense, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import About from "./About";
 import Career from "./Career";
 import Footer from "./Footer";
@@ -31,6 +32,8 @@ const checkIsDesktopView = () => {
 
 const MainContainer = ({ children }: PropsWithChildren) => {
   const { isLoading } = useLoading();
+  const location = useLocation();
+  const startedWithLoading = useRef(isLoading);
   const [isDesktopView, setIsDesktopView] = useState<boolean>(checkIsDesktopView);
 
   useEffect(() => {
@@ -95,18 +98,51 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     }
   }, [isDesktopView]);
 
-  // Synchronize Lenis start/stop with loading state
+  // Synchronize Lenis start/stop with loading state & cross-route scroll targets
   useEffect(() => {
     const lenis = (window as any).__lenisInstance || (window as any).lenis;
     if (!lenis) return;
+    const navState = location.state as {
+      scrollTo?: string;
+    } | null;
+    const scrollTarget =
+      navState?.scrollTo || (typeof window !== "undefined" ? window.location.hash : "");
+
     if (isLoading) {
       lenis.stop();
       lenis.scrollTo(0, { immediate: true });
+      return;
+    }
+
+    let scrollTimer: number | undefined;
+    if (!startedWithLoading.current) {
+      startedWithLoading.current = true;
+      void import("./utils/initialFX").then((mod) => {
+        mod.initialFX?.({ preserveScroll: Boolean(scrollTarget) });
+      });
+    }
+
+    lenis.start();
+    if (scrollTarget) {
+      scrollTimer = window.setTimeout(() => {
+        const el = document.querySelector(scrollTarget);
+        if (el) {
+          lenis.scrollTo(el as HTMLElement, {
+            duration: 1.1,
+            offset: scrollTarget === "#contact-form" ? 0 : -80,
+          });
+        }
+      }, 180);
     } else {
       lenis.scrollTo(0, { immediate: true });
-      lenis.start();
     }
-  }, [isLoading]);
+
+    return () => {
+      if (scrollTimer !== undefined) {
+        window.clearTimeout(scrollTimer);
+      }
+    };
+  }, [isLoading, location.state]);
 
   return (
     <div className="container-main">

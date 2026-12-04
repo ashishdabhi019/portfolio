@@ -5,7 +5,7 @@ import gsap from "gsap";
 let splitInstances: any[] = [];
 let loopTimelines: gsap.core.Timeline[] = [];
 
-export function initialFX() {
+export function initialFX(options?: { preserveScroll?: boolean }) {
   // Kill any running loop timelines and revert previous splits on HMR or re-run
   if (loopTimelines.length > 0) {
     loopTimelines.forEach((tl) => tl.kill());
@@ -16,7 +16,9 @@ export function initialFX() {
     splitInstances = [];
   }
 
-  window.scrollTo(0, 0);
+  if (!options?.preserveScroll) {
+    window.scrollTo(0, 0);
+  }
   document.documentElement.style.overflow = "";
   document.body.style.overflow = "";
   document.body.style.overflowY = "";
@@ -28,7 +30,9 @@ export function initialFX() {
 
   const lenis = (window as any).__lenisInstance || (window as any).lenis;
   if (lenis && typeof lenis.start === "function") {
-    lenis.scrollTo(0, { immediate: true });
+    if (!options?.preserveScroll) {
+      lenis.scrollTo(0, { immediate: true });
+    }
     lenis.start();
   }
 

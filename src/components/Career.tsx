@@ -175,8 +175,8 @@ const Career = () => {
               Gained 1+ year of hands-on experience in Python &amp; AI/ML
               product development. Built Lumina — an AI-powered RAG
               conversational assistant, the FirststepAI Crate Tracker
-              (full-stack, real-time), and Testio — an automated online test
-              system via PDF upload. Deployed ML models on NVIDIA Jetson edge
+              (full-stack, real-time), and Testio — an AI exam & interview test
+              platform with PDF/prompt paper generation. Deployed ML models on NVIDIA Jetson edge
               hardware for real-time inference. Participated in agile sprints
               delivering scalable AI/ML solutions.
             </motion.p>

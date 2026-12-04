@@ -1,71 +1,22 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { FEATURED_WORK_PROJECTS } from "../data/projectsData";
+import WorkCardVisual from "./WorkCardVisual";
 import "./styles/Work.css";
 
-interface Project {
-  num: string;
-  title: string;
-  category: string;
-  tagline: string;
-  tools: string[];
-  image: string;
-  link: string;
-}
-
-const projects: Project[] = [
-  {
-    num: "01",
-    title: "Bottle Detection",
-    category: "APP DEVELOPMENT",
-    tagline:
-      "Real-time industrial conveyor object detection & automated sorting pipeline with 98.4% precision.",
-    tools: ["Python", "OpenCV", "YOLOv8", "Inference"],
-    image: "/images/bottle_detection.png",
-    link: "https://github.com/ashishdabhi",
-  },
-  {
-    num: "02",
-    title: "Fire & Smoke Detection",
-    category: "AI SAFETY SYSTEM",
-    tagline:
-      "Autonomous surveillance hazard identification & alerting deep vision models.",
-    tools: ["Python", "YOLOv8", "OpenCV", "Deep Learning"],
-    image: "/images/smoke_detection.png",
-    link: "https://github.com/ashishdabhi",
-  },
-  {
-    num: "03",
-    title: "AI Chatbot",
-    category: "CONVERSATIONAL AI",
-    tagline:
-      "Full-stack conversational agent powered by local Ollama LLMs with retrieval memory.",
-    tools: ["React", "Python", "Flask", "Ollama", "REST API"],
-    image: "/images/chatbot.png",
-    link: "https://github.com/ashishdabhi",
-  },
-  {
-    num: "04",
-    title: "TrendRadar AI",
-    category: "AUTOMATION & SCRAPING",
-    tagline:
-      "Autonomous multi-platform trend intelligence system synthesizing viral social data.",
-    tools: ["n8n", "OpenAI", "X API", "YouTube API"],
-    image: "/images/trendradar.png",
-    link: "https://github.com/ashishdabhi",
-  },
-  {
-    num: "05",
-    title: "IntelliDoc Engine",
-    category: "DOCUMENT INTELLIGENCE",
-    tagline:
-      "Enterprise multimodal document parsing pipeline with Claude API & strict schema extraction.",
-    tools: ["FastAPI", "Claude API", "Python", "Pydantic"],
-    image: "/images/intellidoc.png",
-    link: "https://github.com/ashishdabhi",
-  },
-];
+const projects = FEATURED_WORK_PROJECTS;
 
 const Work = () => {
+  const navigate = useNavigate();
+
+  // Warm the /work bundle in background so clicking "View all work" transitions immediately without Suspense fallback
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void import("./WorkPage");
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, []);
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -204,7 +155,7 @@ const Work = () => {
           </div>
 
           {/* ITEMS 1 TO 5: Wide Cinema Cards with Project & Tech Details */}
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <motion.div
               key={project.title}
               className="work-card"
@@ -219,22 +170,26 @@ const Work = () => {
                   : undefined
               }
             >
-              {/* Card Background Image */}
+              {/* Card Background Image or Interactive Visual */}
               <div className="work-card-bg">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="work-card-img"
-                  loading="lazy"
-                  draggable={false}
-                  onLoad={updateDistance}
-                />
+                {project.mockup ? (
+                  <WorkCardVisual variant={project.mockup} />
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="work-card-img"
+                    loading="lazy"
+                    draggable={false}
+                    onLoad={updateDistance}
+                  />
+                )}
                 <div className="work-card-overlay" aria-hidden="true" />
               </div>
 
               {/* Card Number in lower right corner (restored to old place) */}
               <span className="work-card-number" aria-hidden="true">
-                {project.num}
+                {String(index + 1).padStart(2, "0")}
               </span>
 
               {/* Card Bottom: Metadata, Title, Description Tagline & Tech Chips */}
@@ -262,8 +217,17 @@ const Work = () => {
           {/* ITEM 6: "View all work" Card */}
           <motion.div
             className="work-card work-card--view-all"
+            role="link"
+            tabIndex={0}
             data-cursor="pointer"
             aria-label="View all work"
+            onClick={() => navigate("/work")}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                navigate("/work");
+              }
+            }}
             initial={!isDesktop ? { opacity: 0, y: 30 } : undefined}
             whileInView={!isDesktop ? { opacity: 1, y: 0 } : undefined}
             viewport={!isDesktop ? { once: true, margin: "-40px" } : undefined}
