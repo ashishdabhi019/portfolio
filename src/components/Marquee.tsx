@@ -77,6 +77,10 @@ const MarqueeRow = ({
   const setRef = useRef<HTMLDivElement>(null);
   const setWidthRef = useRef(0);
   const offsetRef = useRef(0);
+  const viewportWidthRef = useRef(
+    typeof window !== "undefined" ? window.innerWidth : 1024,
+  );
+  const mobileBoostRef = useRef(0);
 
   // Repeat 2 cycles inside one set so even ultrawide screens stay seamlessly populated
   const repeatedSet = [...items, ...items];
@@ -86,6 +90,7 @@ const MarqueeRow = ({
     if (!setEl) return;
 
     const measure = () => {
+      viewportWidthRef.current = window.innerWidth;
       const w = setEl.getBoundingClientRect().width;
       if (w > 0) {
         setWidthRef.current = w;
@@ -102,8 +107,12 @@ const MarqueeRow = ({
 
     const observer = new ResizeObserver(measure);
     observer.observe(setEl);
+    window.addEventListener("resize", measure, { passive: true });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [direction]);
 
   useAnimationFrame((_time, delta) => {
@@ -123,10 +132,24 @@ const MarqueeRow = ({
         ).__lenisInstance?.velocity ?? 0,
       ) * 58;
     const scrollSpeed = Math.max(Math.abs(smoothVelocity.get()), lenisVel);
-    // Smooth responsive acceleration when scrolling fast
-    const speedMultiplier = 1 + Math.min(10, scrollSpeed / 120);
-    const responsiveBase =
-      window.innerWidth <= 767 ? baseSpeed * 0.8 : baseSpeed;
+
+    // Keep tablet and desktop behavior unchanged; damp and cap mobile scroll speed
+    const isPhone = viewportWidthRef.current <= 767;
+    let responsiveBase = baseSpeed;
+    let speedMultiplier: number;
+
+    if (isPhone) {
+      responsiveBase = baseSpeed * 0.45;
+      const targetBoost = Math.min(2.8, scrollSpeed / 320);
+      const easeRate = targetBoost > mobileBoostRef.current ? 10 : 4.5;
+      mobileBoostRef.current +=
+        (targetBoost - mobileBoostRef.current) * Math.min(1, dt * easeRate);
+      speedMultiplier = 1 + mobileBoostRef.current;
+    } else {
+      mobileBoostRef.current = 0;
+      // Smooth responsive acceleration when scrolling fast
+      speedMultiplier = 1 + Math.min(10, scrollSpeed / 120);
+    }
 
     offsetRef.current = wrapOffset(
       offsetRef.current + direction * responsiveBase * speedMultiplier * dt,
