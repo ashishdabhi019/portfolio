@@ -32,7 +32,9 @@ const ContactForm = () => {
   const titleRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<StatusState>({ type: "idle" });
   const [showCountryDropdown, setShowCountryDropdown] = useState(false);
-  const [selectedCountry, setSelectedCountry] = useState<(typeof COUNTRIES)[0] | null>(null); // "Select" by default
+  const [selectedCountry, setSelectedCountry] = useState<
+    (typeof COUNTRIES)[0] | null
+  >(null); // "Select" by default
   const [searchQuery, setSearchQuery] = useState("");
   const [formData, setFormData] = useState({
     from_name: "",
@@ -41,13 +43,16 @@ const ContactForm = () => {
     message: "",
   });
 
-  // Clean masked-line scroll font reveal animation matching older look (triggers once, zero blur, zero glow)
+  // Masked line reveal animation triggered on scroll
   useScrollLineReveal(titleRef);
 
   // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setShowCountryDropdown(false);
       }
     };
@@ -56,7 +61,7 @@ const ContactForm = () => {
   }, []);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -73,7 +78,8 @@ const ContactForm = () => {
     ) {
       setStatus({
         type: "error",
-        message: "Unable to send your message. Please check your internet connection and try again.",
+        message:
+          "Unable to send your message. Please check your internet connection and try again.",
       });
       return;
     }
@@ -84,16 +90,18 @@ const ContactForm = () => {
         SERVICE_ID,
         TEMPLATE_ID,
         formRef.current!,
-        PUBLIC_KEY
+        PUBLIC_KEY,
       );
       // Auto reply to visitor
       if (AUTO_REPLY_TEMPLATE_ID && !AUTO_REPLY_TEMPLATE_ID.includes("YOUR_")) {
-        await emailjs.sendForm(
-          SERVICE_ID,
-          AUTO_REPLY_TEMPLATE_ID,
-          formRef.current!,
-          PUBLIC_KEY
-        ).catch(() => {});
+        await emailjs
+          .sendForm(
+            SERVICE_ID,
+            AUTO_REPLY_TEMPLATE_ID,
+            formRef.current!,
+            PUBLIC_KEY,
+          )
+          .catch(() => {});
       }
 
       setStatus({ type: "success" });
@@ -107,7 +115,9 @@ const ContactForm = () => {
       console.error("EmailJS Error:", err);
       setStatus({
         type: "error",
-        message: err?.text || "Unable to send your message. Please check your internet connection and try again.",
+        message:
+          err?.text ||
+          "Unable to send your message. Please check your internet connection and try again.",
       });
     }
   };
@@ -120,7 +130,7 @@ const ContactForm = () => {
     (c) =>
       c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.code.includes(searchQuery) ||
-      c.country.toLowerCase().includes(searchQuery.toLowerCase())
+      c.country.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
@@ -135,7 +145,7 @@ const ContactForm = () => {
             {/* Tag: (12) —— BOOK AN APPOINTMENT */}
             <div className="nf-book-tag-mask">
               <div className="title-reveal-line nf-book-tag">
-                <span className="nf-book-tag-num">(12)</span>
+                <span className="nf-book-tag-num">(07)</span>
                 <span className="nf-book-tag-line" aria-hidden="true" />
                 <span className="nf-book-tag-label">BOOK AN APPOINTMENT</span>
               </div>
@@ -161,7 +171,8 @@ const ContactForm = () => {
               viewport={VIEWPORT_REVEAL}
               transition={{ duration: 0.6, delay: 0.14, ease: EDITORIAL_EASE }}
             >
-              Share a few details about your idea and I will get back to you soon.
+              Share a few details about your idea and I will get back to you
+              soon.
             </motion.p>
           </div>
 
@@ -198,7 +209,8 @@ const ContactForm = () => {
                   </motion.div>
                   <h3 className="nf-state-title">Message sent!</h3>
                   <p className="nf-state-desc">
-                    Thank you for reaching out. I have received your message and will get back to you soon.
+                    Thank you for reaching out. I have received your message and
+                    will get back to you soon.
                   </p>
                   <button
                     type="button"
@@ -228,7 +240,8 @@ const ContactForm = () => {
                   </motion.div>
                   <h3 className="nf-state-title">Connection error</h3>
                   <p className="nf-state-desc">
-                    Unable to send your message. Please check your internet connection and try again.
+                    Unable to send your message. Please check your internet
+                    connection and try again.
                   </p>
                   <button
                     type="button"
@@ -252,262 +265,326 @@ const ContactForm = () => {
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
                 >
-              {/* Row 1: Full name & Email address */}
-              <motion.div
-                className="nf-form-row"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_REVEAL}
-                transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-              >
-                <div className={`nf-input-group ${formData.from_name ? "is-filled" : ""}`}>
-                  <label htmlFor="nf-name" className="nf-input-label">
-                    <span className="nf-label-rest">Full name</span>
-                    <span className="nf-label-float">FULL NAME</span>
-                  </label>
-                  <input
-                    id="nf-name"
-                    type="text"
-                    name="from_name"
-                    placeholder=" "
-                    value={formData.from_name}
-                    onChange={handleChange}
-                    required
-                    className="nf-text-input"
-                    data-cursor="disable"
-                  />
-                </div>
-
-                <div className={`nf-input-group ${formData.from_email ? "is-filled" : ""}`}>
-                  <label htmlFor="nf-email" className="nf-input-label">
-                    <span className="nf-label-rest">Email address</span>
-                    <span className="nf-label-float">EMAIL ADDRESS</span>
-                  </label>
-                  <input
-                    id="nf-email"
-                    type="email"
-                    name="from_email"
-                    placeholder=" "
-                    value={formData.from_email}
-                    onChange={handleChange}
-                    required
-                    className="nf-text-input"
-                    data-cursor="disable"
-                  />
-                </div>
-              </motion.div>
-
-              {/* Row 2: CODE select + WhatsApp number */}
-              <motion.div
-                className="nf-form-row nf-form-row--phone"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_REVEAL}
-                transition={{ duration: 0.55, delay: 0.06, ease: EDITORIAL_EASE }}
-              >
-                {/* Country Code Trigger */}
-                <div className="nf-code-group" ref={dropdownRef}>
-                  <span className="nf-accent-label">CODE</span>
-                  <div
-                    className={`nf-code-trigger ${showCountryDropdown ? "is-open" : ""}`}
-                    onClick={() => setShowCountryDropdown((v) => !v)}
-                    role="button"
-                    tabIndex={0}
-                    data-cursor="disable"
+                  {/* Row 1: Full name & Email address */}
+                  <motion.div
+                    className="nf-form-row"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT_REVEAL}
+                    transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
                   >
-                    <span className="nf-code-trigger__text">
-                      {selectedCountry ? `${selectedCountry.code}` : "Select"}
-                    </span>
-                    <svg
-                      className={`nf-code-chevron ${showCountryDropdown ? "is-flipped" : ""}`}
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                    <div
+                      className={`nf-input-group ${formData.from_name ? "is-filled" : ""}`}
                     >
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  </div>
+                      <label htmlFor="nf-name" className="nf-input-label">
+                        <span className="nf-label-rest">Full name</span>
+                        <span className="nf-label-float">FULL NAME</span>
+                      </label>
+                      <input
+                        id="nf-name"
+                        type="text"
+                        name="from_name"
+                        placeholder=" "
+                        value={formData.from_name}
+                        onChange={handleChange}
+                        required
+                        className="nf-text-input"
+                        data-cursor="disable"
+                      />
+                    </div>
 
-                  {/* Dropdown Menu */}
-                  <AnimatePresence>
-                    {showCountryDropdown && (
-                      <motion.div
-                        key="country-dropdown"
-                        className="nf-country-dropdown"
-                        data-lenis-prevent="true"
-                        initial={{ opacity: 0, y: -8, scale: 0.97 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -8, scale: 0.97 }}
-                        style={{ transformOrigin: "top left" }}
-                        transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+                    <div
+                      className={`nf-input-group ${formData.from_email ? "is-filled" : ""}`}
+                    >
+                      <label htmlFor="nf-email" className="nf-input-label">
+                        <span className="nf-label-rest">Email address</span>
+                        <span className="nf-label-float">EMAIL ADDRESS</span>
+                      </label>
+                      <input
+                        id="nf-email"
+                        type="email"
+                        name="from_email"
+                        placeholder=" "
+                        value={formData.from_email}
+                        onChange={handleChange}
+                        required
+                        className="nf-text-input"
+                        data-cursor="disable"
+                      />
+                    </div>
+                  </motion.div>
+
+                  {/* Row 2: CODE select + WhatsApp number */}
+                  <motion.div
+                    className="nf-form-row nf-form-row--phone"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT_REVEAL}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.06,
+                      ease: EDITORIAL_EASE,
+                    }}
+                  >
+                    {/* Country Code Trigger */}
+                    <div className="nf-code-group" ref={dropdownRef}>
+                      <span className="nf-accent-label">CODE</span>
+                      <div
+                        className={`nf-code-trigger ${showCountryDropdown ? "is-open" : ""}`}
+                        onClick={() => setShowCountryDropdown((v) => !v)}
+                        role="button"
+                        tabIndex={0}
+                        data-cursor="disable"
                       >
-                        <div className="nf-country-search-wrap">
-                          <input
-                            type="text"
-                            className="nf-country-search"
-                            placeholder="Search country or code..."
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            autoFocus
-                            onClick={(e) => e.stopPropagation()}
-                            data-cursor="disable"
-                          />
-                        </div>
-                        <div className="nf-country-list">
-                          {filteredCountries.length > 0 ? (
-                            filteredCountries.map((c) => (
-                              <div
-                                key={`${c.country}-${c.code}-${c.name}`}
-                                className={`nf-country-item ${
-                                  selectedCountry?.country === c.country ? "is-selected" : ""
-                                }`}
-                                onClick={() => {
-                                  setSelectedCountry(c);
-                                  setShowCountryDropdown(false);
-                                  setSearchQuery("");
-                                }}
-                                data-cursor="disable"
-                              >
-                                <span className="nf-country-item__flag">{c.country}</span>
-                                <span className="nf-country-item__name">{c.name}</span>
-                                <span className="nf-country-item__code">{c.code}</span>
-                              </div>
-                            ))
-                          ) : (
-                            <div className="nf-country-empty">No results found</div>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {/* WhatsApp number input */}
-                <div className={`nf-input-group nf-input-group--phone ${formData.mobile ? "is-filled" : ""}`}>
-                  <label htmlFor="nf-phone" className="nf-input-label">
-                    <span className="nf-label-rest">WhatsApp number</span>
-                    <span className="nf-label-float">WHATSAPP NUMBER</span>
-                  </label>
-                  <input
-                    id="nf-phone"
-                    type="tel"
-                    name="mobile"
-                    placeholder=" "
-                    value={formData.mobile}
-                    onChange={handleChange}
-                    className="nf-text-input"
-                    data-cursor="disable"
-                  />
-                </div>
-              </motion.div>
-
-              {/* Row 3: Tell us about your project */}
-              <motion.div
-                className="nf-form-row nf-form-row--full"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_REVEAL}
-                transition={{ duration: 0.55, delay: 0.12, ease: EDITORIAL_EASE }}
-              >
-                <div className={`nf-input-group ${formData.message ? "is-filled" : ""}`}>
-                  <label htmlFor="nf-message" className="nf-input-label">
-                    <span className="nf-label-rest">Tell us about your project</span>
-                    <span className="nf-label-float">TELL US ABOUT YOUR PROJECT</span>
-                  </label>
-                  <textarea
-                    id="nf-message"
-                    name="message"
-                    rows={3}
-                    placeholder=" "
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="nf-text-input nf-textarea"
-                    data-cursor="disable"
-                  />
-                </div>
-              </motion.div>
-
-              {/* Hidden inputs to guarantee EmailJS receives all expected variables */}
-              <input
-                type="hidden"
-                name="full_mobile"
-                value={selectedCountry ? `${selectedCountry.code} ${formData.mobile}` : formData.mobile}
-              />
-              <input type="hidden" name="country_code" value={selectedCountry?.code || ""} />
-              <input type="hidden" name="country_name" value={selectedCountry?.name || ""} />
-              <input type="hidden" name="location" value={selectedCountry ? `${selectedCountry.name} (${selectedCountry.code})` : "General"} />
-
-              {/* Row 4: Privacy policy note & Submit pill */}
-              <motion.div
-                className="nf-form-footer"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_REVEAL}
-                transition={{ duration: 0.55, delay: 0.16, ease: EDITORIAL_EASE }}
-              >
-                <p className="nf-privacy-note">
-                  Your details are handled under our privacy policy.
-                </p>
-
-                <button
-                  type="submit"
-                  className={`nf-submit-btn ${status.type === "loading" ? "is-loading" : ""}`}
-                  disabled={status.type === "loading"}
-                  data-cursor="disable"
-                >
-                  {status.type === "loading" ? (
-                    <span className="nf-spinner" />
-                  ) : (
-                    <>
-                      <span className="nf-submit-btn__text">Send message</span>
-                      <span className="nf-submit-btn__icon" aria-hidden="true">
-                        <span className="nf-arrow-track">
-                          {/* Front arrow — drives out to right like a car on hover */}
-                          <svg
-                            className="nf-arrow nf-arrow--front"
-                            width="13"
-                            height="13"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
-                          {/* Back arrow — enters from left into same place on hover */}
-                          <svg
-                            className="nf-arrow nf-arrow--back"
-                            width="13"
-                            height="13"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
+                        <span className="nf-code-trigger__text">
+                          {selectedCountry
+                            ? `${selectedCountry.code}`
+                            : "Select"}
                         </span>
-                      </span>
-                    </>
-                  )}
-                </button>
-              </motion.div>
-            </motion.form>
-          )}
-        </AnimatePresence>
+                        <svg
+                          className={`nf-code-chevron ${showCountryDropdown ? "is-flipped" : ""}`}
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
+                      </div>
+
+                      {/* Dropdown Menu */}
+                      <AnimatePresence>
+                        {showCountryDropdown && (
+                          <motion.div
+                            key="country-dropdown"
+                            className="nf-country-dropdown"
+                            data-lenis-prevent="true"
+                            initial={{ opacity: 0, y: -8, scale: 0.97 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -8, scale: 0.97 }}
+                            style={{ transformOrigin: "top left" }}
+                            transition={{
+                              duration: 0.22,
+                              ease: EDITORIAL_EASE,
+                            }}
+                          >
+                            <div className="nf-country-search-wrap">
+                              <input
+                                type="text"
+                                className="nf-country-search"
+                                placeholder="Search country or code..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                autoFocus
+                                onClick={(e) => e.stopPropagation()}
+                                data-cursor="disable"
+                              />
+                            </div>
+                            <div className="nf-country-list">
+                              {filteredCountries.length > 0 ? (
+                                filteredCountries.map((c) => (
+                                  <div
+                                    key={`${c.country}-${c.code}-${c.name}`}
+                                    className={`nf-country-item ${
+                                      selectedCountry?.country === c.country
+                                        ? "is-selected"
+                                        : ""
+                                    }`}
+                                    onClick={() => {
+                                      setSelectedCountry(c);
+                                      setShowCountryDropdown(false);
+                                      setSearchQuery("");
+                                    }}
+                                    data-cursor="disable"
+                                  >
+                                    <span className="nf-country-item__flag">
+                                      {c.country}
+                                    </span>
+                                    <span className="nf-country-item__name">
+                                      {c.name}
+                                    </span>
+                                    <span className="nf-country-item__code">
+                                      {c.code}
+                                    </span>
+                                  </div>
+                                ))
+                              ) : (
+                                <div className="nf-country-empty">
+                                  No results found
+                                </div>
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+
+                    {/* WhatsApp number input */}
+                    <div
+                      className={`nf-input-group nf-input-group--phone ${formData.mobile ? "is-filled" : ""}`}
+                    >
+                      <label htmlFor="nf-phone" className="nf-input-label">
+                        <span className="nf-label-rest">WhatsApp number</span>
+                        <span className="nf-label-float">WHATSAPP NUMBER</span>
+                      </label>
+                      <input
+                        id="nf-phone"
+                        type="tel"
+                        name="mobile"
+                        placeholder=" "
+                        value={formData.mobile}
+                        onChange={handleChange}
+                        className="nf-text-input"
+                        data-cursor="disable"
+                      />
+                    </div>
+                  </motion.div>
+
+                  {/* Row 3: Tell us about your project */}
+                  <motion.div
+                    className="nf-form-row nf-form-row--full"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT_REVEAL}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.12,
+                      ease: EDITORIAL_EASE,
+                    }}
+                  >
+                    <div
+                      className={`nf-input-group ${formData.message ? "is-filled" : ""}`}
+                    >
+                      <label htmlFor="nf-message" className="nf-input-label">
+                        <span className="nf-label-rest">
+                          Tell us about your project
+                        </span>
+                        <span className="nf-label-float">
+                          TELL US ABOUT YOUR PROJECT
+                        </span>
+                      </label>
+                      <textarea
+                        id="nf-message"
+                        name="message"
+                        rows={3}
+                        placeholder=" "
+                        value={formData.message}
+                        onChange={handleChange}
+                        className="nf-text-input nf-textarea"
+                        data-cursor="disable"
+                      />
+                    </div>
+                  </motion.div>
+
+                  {/* Hidden inputs to guarantee EmailJS receives all expected variables */}
+                  <input
+                    type="hidden"
+                    name="full_mobile"
+                    value={
+                      selectedCountry
+                        ? `${selectedCountry.code} ${formData.mobile}`
+                        : formData.mobile
+                    }
+                  />
+                  <input
+                    type="hidden"
+                    name="country_code"
+                    value={selectedCountry?.code || ""}
+                  />
+                  <input
+                    type="hidden"
+                    name="country_name"
+                    value={selectedCountry?.name || ""}
+                  />
+                  <input
+                    type="hidden"
+                    name="location"
+                    value={
+                      selectedCountry
+                        ? `${selectedCountry.name} (${selectedCountry.code})`
+                        : "General"
+                    }
+                  />
+
+                  {/* Row 4: Privacy policy note & Submit pill */}
+                  <motion.div
+                    className="nf-form-footer"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT_REVEAL}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.16,
+                      ease: EDITORIAL_EASE,
+                    }}
+                  >
+                    <p className="nf-privacy-note">
+                      Your details are handled under our privacy policy.
+                    </p>
+
+                    <button
+                      type="submit"
+                      className={`nf-submit-btn ${status.type === "loading" ? "is-loading" : ""}`}
+                      disabled={status.type === "loading"}
+                      data-cursor="disable"
+                    >
+                      {status.type === "loading" ? (
+                        <span className="nf-spinner" />
+                      ) : (
+                        <>
+                          <span className="nf-submit-btn__text">
+                            Send message
+                          </span>
+                          <span
+                            className="nf-submit-btn__icon"
+                            aria-hidden="true"
+                          >
+                            <span className="nf-arrow-track">
+                              {/* Front arrow — drives out to right like a car on hover */}
+                              <svg
+                                className="nf-arrow nf-arrow--front"
+                                width="13"
+                                height="13"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                              </svg>
+                              {/* Back arrow — enters from left into same place on hover */}
+                              <svg
+                                className="nf-arrow nf-arrow--back"
+                                width="13"
+                                height="13"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                              </svg>
+                            </span>
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  </motion.div>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
-      </div>
       </div>
     </section>
   );

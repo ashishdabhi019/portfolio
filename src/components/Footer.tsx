@@ -46,7 +46,7 @@ const Footer = () => {
   const [showGallery, setShowGallery] = useState(false);
   const ctaTitleRef = useRef<HTMLHeadingElement>(null);
 
-  // Clean masked-line scroll font reveal animation matching older look (triggers once, zero blur, zero glow)
+  // Masked line reveal animation triggered on scroll
   useScrollLineReveal(ctaTitleRef);
 
   const handleUnlock = () => {
@@ -88,7 +88,7 @@ const Footer = () => {
       <footer className="footer-root" id="contact">
         {/* ── Top CTA Section: "Let's build something remarkable together." ── */}
         <section className="footer-cta-block">
-          {/* Ambient top center background glow matching reference image */}
+          {/* Ambient top background glow */}
           <div className="footer-cta-glow" aria-hidden="true" />
 
           {/* Full-width top border matching bottom divider */}
@@ -106,7 +106,7 @@ const Footer = () => {
               HAVE A PROJECT IN MIND?
             </motion.p>
 
-            {/* Big headline with clean masked line scroll font reveal (older look & position) */}
+            {/* Display headline with masked scroll reveal */}
             <h2 ref={ctaTitleRef} className="footer-cta-heading">
               <span className="title-reveal-mask">
                 <span className="title-reveal-line">Let's build</span>

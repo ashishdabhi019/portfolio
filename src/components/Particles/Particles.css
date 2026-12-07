@@ -1,0 +1,173 @@
+/* Full-width non-blocking background container placed cleanly behind hero content */
+.particle-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Warm atmospheric editorial canvas gradient in Light Mode */
+[data-theme="light"] .particle-bg-layer {
+  background:
+    radial-gradient(
+      ellipse 78% 66% at 72% 44%,
+      color-mix(in srgb, var(--accentColor, #F97316) 14%, #FAF7F4) 0%,
+      #F5F1EE 60%,
+      #F5F1EE 100%
+    );
+}
+
+/* Subtle micro dot-grid texture for depth without visual noise */
+.particle-bg-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 84% 78% at 62% 46%,
+    #000 18%,
+    transparent 88%
+  );
+  mask-image: radial-gradient(
+    ellipse 84% 78% at 62% 46%,
+    #000 18%,
+    transparent 88%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="light"] .particle-bg-dots {
+  background-image: radial-gradient(
+    circle,
+    rgba(11, 12, 16, 0.085) 1px,
+    transparent 1px
+  );
+}
+
+.particle-bg-canvas {
+  position: relative;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Soft ambient warm radial glow anchored on the right visual side */
+.particle-bg-aura {
+  position: absolute;
+  top: 50%;
+  left: 72%;
+  width: clamp(400px, 50vw, 780px);
+  height: clamp(400px, 50vw, 780px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accentColor, #FF713D) 24%, transparent) 0%,
+    color-mix(in srgb, var(--accentColor, #FF713D) 10%, transparent) 44%,
+    transparent 74%
+  );
+  filter: blur(42px);
+  opacity: 0.92;
+  transition: background 0.4s ease, opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-theme="dark"] .particle-bg-aura {
+  top: 53%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accentColor, #FF6A26) 32%, transparent) 0%,
+    color-mix(in srgb, var(--accentColor, #FF6A26) 13%, transparent) 42%,
+    transparent 74%
+  );
+  opacity: 0.95;
+}
+
+.particle-bg-fallback {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  width: min(56vw, 620px);
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 2;
+}
+
+/* ── Tablet ── */
+@media only screen and (max-width: 1024px) {
+  [data-theme="light"] .particle-bg-layer {
+    background:
+      radial-gradient(
+        ellipse 92% 68% at 50% 46%,
+        color-mix(in srgb, var(--accentColor, #F97316) 14%, #FAF7F4) 0%,
+        #F5F1EE 58%,
+        #F5F1EE 100%
+      );
+  }
+
+  .particle-bg-dots {
+    -webkit-mask-image: radial-gradient(
+      ellipse 90% 80% at 50% 48%,
+      #000 18%,
+      transparent 86%
+    );
+    mask-image: radial-gradient(
+      ellipse 90% 80% at 50% 48%,
+      #000 18%,
+      transparent 86%
+    );
+  }
+
+  .particle-bg-aura {
+    top: 52%;
+    left: 50%;
+    width: 540px;
+    height: 540px;
+    opacity: 0.86;
+  }
+
+  [data-theme="dark"] .particle-bg-aura {
+    top: 52%;
+    opacity: 0.9;
+  }
+}
+
+/* ── Mobile ── */
+@media only screen and (max-width: 767px) {
+  .particle-bg-dots {
+    background-size: 20px 20px;
+  }
+
+  .particle-bg-aura {
+    top: 48%;
+    left: 50%;
+    width: 420px;
+    height: 420px;
+    opacity: 0.84;
+  }
+
+  [data-theme="dark"] .particle-bg-aura {
+    top: 50%;
+    opacity: 0.88;
+  }
+
+  .particle-bg-fallback {
+    top: 52%;
+    right: 50%;
+    width: 82vw;
+    transform: translate(50%, -50%);
+    opacity: 0.62;
+  }
+}

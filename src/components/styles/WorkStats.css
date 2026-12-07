@@ -15,6 +15,7 @@
   background-color: var(--ws-bg);
   border-top: 1px solid var(--ws-line);
   border-bottom: 1px solid var(--ws-line);
+  overflow-x: hidden;
   overflow-x: clip;
   transition:
     background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -25,7 +26,8 @@
   width: 100%;
   max-width: var(--site-max-width, 1680px);
   margin: 0 auto;
-  padding: 0 var(--site-padding-x, clamp(24px, 4vw, 64px));
+  padding-left: max(var(--site-padding-x, clamp(24px, 4vw, 64px)), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--site-padding-x, clamp(24px, 4vw, 64px)), env(safe-area-inset-right, 0px));
   box-sizing: border-box;
 }
 

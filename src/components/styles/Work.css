@@ -361,7 +361,7 @@
 }
 
 #techstack {
-  background-color: #07080b;
+  background-color: #131318;
   margin: 0;
   padding: 0;
 }
@@ -376,7 +376,7 @@
 }
 
 [data-theme="light"] #techstack {
-  background-color: #F5F1EE;
+  background-color: #fefefe;
 }
 
 [data-theme="light"] .work-tag-label {

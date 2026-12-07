@@ -1,7 +1,8 @@
-import { lazy, PropsWithChildren, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import About from "./About";
 import Career from "./Career";
+import Marquee from "./Marquee";
 import Footer from "./Footer";
 import ContactForm from "./ContactForm";
 import FAQ from "./FAQ";
@@ -13,41 +14,23 @@ import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import WorkStats from "./WorkStats";
+import TechStack from "./TechStack";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLoading } from "../context/LoadingProvider";
+import { setAllTimeline } from "./utils/GsapScroll";
 
 gsap.registerPlugin(ScrollTrigger);
-const preloadTechStack = () => import("./TechStack");
-const TechStack = lazy(preloadTechStack);
 
-const checkIsDesktopView = () => {
-  if (typeof window === "undefined") return true;
-  const isPortrait = window.innerHeight > window.innerWidth;
-  if (isPortrait && window.innerWidth <= 1050) return false;
-  return window.innerWidth > 1024;
-};
-
-const MainContainer = ({ children }: PropsWithChildren) => {
+const MainContainer = () => {
   const { isLoading } = useLoading();
   const location = useLocation();
   const startedWithLoading = useRef(isLoading);
-  const [isDesktopView, setIsDesktopView] = useState<boolean>(checkIsDesktopView);
 
   useEffect(() => {
-    let timeoutId: number;
-    const resizeHandler = () => {
-      clearTimeout(timeoutId);
-      timeoutId = window.setTimeout(() => {
-        setIsDesktopView(checkIsDesktopView());
-      }, 150);
-    };
-    
-    window.addEventListener("resize", resizeHandler);
-    
-    // Initialize Lenis for premium smooth scroll
+    // Initialize Lenis for smooth scroll
     const lenis = new Lenis({
       duration: 1.35,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -58,8 +41,18 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       touchMultiplier: 1.8,
     });
 
-    (window as any).__lenisInstance = lenis;
-    (window as any).lenis = lenis;
+    (
+      window as unknown as {
+        __lenisInstance?: Lenis | null;
+        lenis?: Lenis | null;
+      }
+    ).__lenisInstance = lenis;
+    (
+      window as unknown as {
+        __lenisInstance?: Lenis | null;
+        lenis?: Lenis | null;
+      }
+    ).lenis = lenis;
 
     // Immediately stop Lenis if loader is still active
     if (isLoading) {
@@ -67,7 +60,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       lenis.scrollTo(0, { immediate: true });
     }
 
-    lenis.on('scroll', ScrollTrigger.update);
+    lenis.on("scroll", ScrollTrigger.update);
 
     const rafCb = (time: number) => {
       lenis.raf(time * 1000);
@@ -75,38 +68,48 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     gsap.ticker.add(rafCb);
     gsap.ticker.lagSmoothing(0);
 
-    // Preload 3D TechStack chunk silently so entering from WorkStats never stutters
-    const preloadTimer = window.setTimeout(() => {
-      void preloadTechStack();
-    }, 1200);
-
     return () => {
-      window.removeEventListener("resize", resizeHandler);
-      clearTimeout(timeoutId);
-      clearTimeout(preloadTimer);
-      (window as any).__lenisInstance = null;
-      (window as any).lenis = null;
+      (
+        window as unknown as {
+          __lenisInstance?: Lenis | null;
+          lenis?: Lenis | null;
+        }
+      ).__lenisInstance = null;
+      (
+        window as unknown as {
+          __lenisInstance?: Lenis | null;
+          lenis?: Lenis | null;
+        }
+      ).lenis = null;
       lenis.destroy();
       gsap.ticker.remove(rafCb);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Ensure landing text container stays visible if switching into portrait view after scroll
+  // Register Career section scroll timeline once main view is active
   useEffect(() => {
-    if (!isDesktopView) {
-      gsap.set(".landing-container", { opacity: 1, y: 0, clearProps: "opacity,transform" });
-    }
-  }, [isDesktopView]);
+    if (isLoading) return;
+    const ctx = gsap.context(() => {
+      setAllTimeline();
+    });
+    ScrollTrigger.refresh();
+    return () => ctx.revert();
+  }, [isLoading]);
 
   // Synchronize Lenis start/stop with loading state & cross-route scroll targets
   useEffect(() => {
-    const lenis = (window as any).__lenisInstance || (window as any).lenis;
+    const lenis =
+      (window as unknown as { __lenisInstance?: Lenis; lenis?: Lenis })
+        .__lenisInstance ||
+      (window as unknown as { __lenisInstance?: Lenis; lenis?: Lenis }).lenis;
     if (!lenis) return;
     const navState = location.state as {
       scrollTo?: string;
     } | null;
     const scrollTarget =
-      navState?.scrollTo || (typeof window !== "undefined" ? window.location.hash : "");
+      navState?.scrollTo ||
+      (typeof window !== "undefined" ? window.location.hash : "");
 
     if (isLoading) {
       lenis.stop();
@@ -149,19 +152,25 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <Navbar />
       <GreoButton />
       <SocialIcons />
-      {isDesktopView && children}
       <div className="container-main">
-        <Landing>{!isDesktopView && children}</Landing>
+        <Landing />
         <About />
+        <Marquee />
         <WhatIDo />
         <Career />
         <Work />
         <WorkStats />
-        <div id="techstack" style={{ minHeight: "var(--vh, 100vh)", position: "relative", margin: 0, padding: 0 }}>
-          <Suspense fallback={<div style={{ height: "var(--vh, 100vh)" }}>Loading...</div>}>
-            <TechStack />
-          </Suspense>
-        </div>
+        <section
+          id="techstack"
+          aria-label="Engineering Toolkit and Tech Stack"
+          style={{
+            position: "relative",
+            margin: 0,
+            padding: 0,
+          }}
+        >
+          <TechStack />
+        </section>
         <Process />
         <FAQ />
         <ContactForm />

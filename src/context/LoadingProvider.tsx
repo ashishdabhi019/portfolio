@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { useLocation } from "react-router-dom";
-import Loading from "../components/LoadingCharacter";
+import Loader from "../components/Loader";
 
 interface LoadingType {
   isLoading: boolean;
@@ -43,13 +43,11 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
   const skipLoaderRef = useRef(skipInitialLoader);
   const [isLoading, setIsLoading] = useState(!skipInitialLoader);
   const [loading, setLoading] = useState(skipInitialLoader ? 100 : 0);
-  const hasRealProgress = useRef(false);
 
   const setLoadingIntercepted = useCallback((value: number | ((prev: number) => number)) => {
     setLoading((prev) => {
       const nextValue = typeof value === "function" ? value(prev) : value;
-      if (nextValue > 0) hasRealProgress.current = true;
-      // Never allow the progress to go backwards (e.g. from 100 back to 51)
+      // Never allow the progress to go backwards
       return Math.max(prev, nextValue);
     });
   }, []);
@@ -81,33 +79,24 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
       return;
     }
 
-    let fallbackInterval: ReturnType<typeof setInterval> | null = null;
+    // Advance initial loader counter smoothly up to 100%
     let pct = 0;
-
-    // After 1.5s, if 3D scene hasn't loaded (mobile / slow connection),
-    // auto-advance the progress bar so the user isn't stuck at 0%
-    const kickstarter = setTimeout(() => {
-      if (!hasRealProgress.current) {
-        fallbackInterval = setInterval(() => {
-          pct = Math.min(pct + Math.round(Math.random() * 5 + 2), 90);
-          setLoading(pct);
-          if (pct >= 90 && fallbackInterval) {
-            clearInterval(fallbackInterval);
-            fallbackInterval = null;
-          }
-        }, 80);
+    const progressInterval = setInterval(() => {
+      pct = Math.min(pct + Math.round(Math.random() * 6 + 4), 100);
+      setLoading(pct);
+      if (pct >= 100) {
+        clearInterval(progressInterval);
       }
-    }, 1500);
+    }, 18);
 
-    // Hard cap: force-complete loading after 10 seconds max
+    // Safety cap: guarantee loader finishes
     const forceComplete = setTimeout(() => {
       setLoading(100);
-    }, 10000);
+    }, 2500);
 
     return () => {
-      clearTimeout(kickstarter);
+      clearInterval(progressInterval);
       clearTimeout(forceComplete);
-      if (fallbackInterval) clearInterval(fallbackInterval);
     };
   }, []);
 
@@ -173,7 +162,7 @@ export const LoadingProvider = ({ children }: PropsWithChildren) => {
 
   return (
     <LoadingContext.Provider value={value as LoadingType}>
-      {isLoading && <Loading percent={loading} />}
+      {isLoading && <Loader percent={loading} />}
       <main className={isLoading ? "main-body" : "main-body main-active"}>
         {children}
       </main>

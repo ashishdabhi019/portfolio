@@ -2,7 +2,7 @@
 
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, useRef, useId } from 'react';
-import './GlassSurface.css';
+import './styles/GlassSurface.css';
 
 const FAR = 1e20;
 

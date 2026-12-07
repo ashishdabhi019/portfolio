@@ -188,7 +188,7 @@
 
 /* Each sticky card:
    Background: #0E0E13, Border: 1px solid rgba(255, 255, 255, 0.08),
-   Border-radius: 32px (rounded-[2rem]), Compact Height (~123px matching reference),
+   Border-radius: 32px (rounded-[2rem]), Compact Height,
    Sticky: top: calc(var(--stack-base-top) + var(--card-index) * var(--stack-step))
 */
 .process-card {

@@ -168,7 +168,7 @@ const Process = () => {
             {/* Eyebrow: (06) —— HOW I WORK */}
             <div className="process-tag-mask">
               <div className="title-reveal-line process-tag">
-                <span className="process-tag-num">(10)</span>
+                <span className="process-tag-num">(05)</span>
                 <span className="process-tag-line" aria-hidden="true" />
                 <span className="process-tag-label">HOW I WORK</span>
               </div>
@@ -205,7 +205,11 @@ const Process = () => {
 
         {/* ── Stacking Cards List ── */}
         <div className="process-cards-container" ref={cardsContainerRef}>
-          <div className="process-stack-probe" ref={probeRef} aria-hidden="true" />
+          <div
+            className="process-stack-probe"
+            ref={probeRef}
+            aria-hidden="true"
+          />
           {PROCESS_STEPS.map((step, index) => (
             <div
               key={step.number}

@@ -155,7 +155,7 @@ const FAQ = () => {
           <div className="faq-left" ref={headingRef}>
             <div className="faq-eyebrow-mask">
               <div className="title-reveal-line faq-eyebrow">
-                <span className="faq-eyebrow-num">(11)</span>
+                <span className="faq-eyebrow-num">(06)</span>
                 <span className="faq-eyebrow-line" aria-hidden="true" />
                 <span className="faq-eyebrow-label">FAQ</span>
               </div>

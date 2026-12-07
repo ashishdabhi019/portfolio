@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLoading } from "../context/LoadingProvider";
 import { motion } from "framer-motion";
-import "./styles/MinimalLoader.css";
+import "./styles/Loader.css";
 
 /* ════════════════════════════════════════════════════════
    Cinematic Editorial Loader:
@@ -13,7 +13,7 @@ import "./styles/MinimalLoader.css";
    • Bottom-right: Bold orange 000-100 counter
    ════════════════════════════════════════════════════════ */
 
-const LoadingCharacter = ({ percent }: { percent: number }) => {
+const Loader = ({ percent }: { percent: number }) => {
   const { setIsLoading } = useLoading();
 
   const [displayNum, setDisplayNum] = useState(0);
@@ -142,7 +142,7 @@ const LoadingCharacter = ({ percent }: { percent: number }) => {
   );
 };
 
-export default LoadingCharacter;
+export default Loader;
 
 export const setProgress = (
   setLoading: (value: number | ((prev: number) => number)) => void

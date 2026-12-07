@@ -17,7 +17,6 @@ if (
   window.history.replaceState(null, "", "/");
 }
 
-const CharacterModel = lazy(() => import("./components/Character"));
 const MainContainer = lazy(() => import("./components/MainContainer"));
 const WorkPage = lazy(() => import("./components/WorkPage"));
 import { LoadingProvider } from "./context/LoadingProvider";
@@ -96,11 +95,7 @@ const App = () => {
           element={
             <LoadingProvider>
               <Suspense>
-                <MainContainer>
-                  <Suspense>
-                    <CharacterModel />
-                  </Suspense>
-                </MainContainer>
+                <MainContainer />
               </Suspense>
             </LoadingProvider>
           }

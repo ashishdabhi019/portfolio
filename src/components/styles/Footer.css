@@ -303,7 +303,7 @@
     margin-bottom: 24px;
   }
   .footer-cta-heading {
-    /* Exact formula from reference DevTools: text-[clamp(3rem,8.4vw,9.4rem)] -> 48px on mobile */
+    /* Fluid headline sizing on mobile */
     font-size: clamp(3rem, 8.4vw, 9.4rem);
     margin-bottom: 36px;
     line-height: 0.92;
@@ -332,7 +332,7 @@
 
 /* ════════════════════ LIGHT THEME OVERRIDES ════════════════════ */
 [data-theme="light"] .footer-root {
-  background-color: var(--backgroundColor, #f7f7fa);
+  background-color: #fefefe;
 }
 
 [data-theme="light"] .footer-cta-glow {
