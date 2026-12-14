@@ -37,6 +37,88 @@ export function clearDocumentScrollLock(): void {
   document.body.style.touchAction = "";
 }
 
+function isTouchPrimaryViewport(): boolean {
+  if (typeof window === "undefined" || typeof navigator === "undefined") return false;
+  const coarse =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(pointer: coarse)").matches;
+  const touchUA = /iP(ad|hone|od)|Android/i.test(navigator.userAgent);
+  return coarse || touchUA;
+}
+
+let activeOverlayLockCount = 0;
+
+/**
+ * Lock underlying portfolio scrolling while an overlay/drawer is open without forcing
+ * `body { overflow: hidden }` on mobile Safari, preserving native edge-to-edge full-screen bars.
+ */
+export function acquireOverlayScrollLock(): () => void {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return () => {};
+  }
+
+  activeOverlayLockCount += 1;
+  getLenisController()?.stop?.();
+
+  const useTouchContainment = isTouchPrimaryViewport();
+  let touchStartY = 0;
+
+  const onTouchStart = (e: TouchEvent) => {
+    if (e.touches.length === 1) {
+      touchStartY = e.touches[0].clientY;
+    }
+  };
+
+  const onTouchMove = (e: TouchEvent) => {
+    if (e.touches.length > 1) return;
+    const target = e.target as Element | null;
+    const scroller = target?.closest<HTMLElement>("[data-overlay-scroll], textarea");
+    if (!scroller) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+
+    const scrollable = scroller.scrollHeight > scroller.clientHeight + 1;
+    if (!scrollable) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+
+    const currentY = e.touches[0].clientY;
+    const deltaY = currentY - touchStartY;
+    const atTop = scroller.scrollTop <= 0;
+    const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+
+    if ((atTop && deltaY > 0) || (atBottom && deltaY < 0)) {
+      if (e.cancelable) e.preventDefault();
+    }
+  };
+
+  if (useTouchContainment) {
+    document.addEventListener("touchstart", onTouchStart, { passive: true });
+    document.addEventListener("touchmove", onTouchMove, { passive: false });
+  } else {
+    document.body.style.overflow = "hidden";
+  }
+
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+
+    if (useTouchContainment) {
+      document.removeEventListener("touchstart", onTouchStart);
+      document.removeEventListener("touchmove", onTouchMove);
+    }
+
+    activeOverlayLockCount = Math.max(0, activeOverlayLockCount - 1);
+    if (activeOverlayLockCount === 0) {
+      clearDocumentScrollLock();
+      getLenisController()?.start?.();
+    }
+  };
+}
+
 /**
  * Measure effective scrolled floating navbar clearance for the active viewport.
  * Falls back cleanly to responsive breakpoint heights when the navbar is still at y = 0.

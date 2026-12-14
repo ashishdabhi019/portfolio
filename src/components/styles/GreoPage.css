@@ -204,15 +204,15 @@
     background: transparent !important;
   }
 
-  /* 100% instead of 100vw avoids right-edge hairline gaps in iOS Safari */
+  /* Full Screen Cover in Mobile & Portrait Tablets */
   .gm-card {
     position: fixed !important;
     inset: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
     height: 100% !important;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
+    min-height: 100% !important;
+    max-height: none !important;
     border-radius: 0 !important;
     border: none !important;
     box-shadow: none !important;
@@ -244,7 +244,7 @@
   }
 
   [data-theme="light"] .gm-card {
-    background: #FEFEFE;
+    background: #F5F1EE;
   }
 }
 

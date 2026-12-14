@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import "./styles/Navbar.css";
 import { applyCursorAccent } from "../utils/cursor";
 import {
+  acquireOverlayScrollLock,
   clearDocumentScrollLock,
   getLenisController,
   resolveActiveSectionHref,
@@ -259,19 +260,12 @@ const Navbar = () => {
     };
   }, [isWorkPage, pathname]);
 
-  /* ── lock body scroll smoothly while mobile menu is open ── */
+  /* ── lock background scroll cleanly while mobile menu is open ── */
   useEffect(() => {
-    const lenis = getLenisController();
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-      lenis?.stop?.();
-    } else {
-      clearDocumentScrollLock();
-      lenis?.start?.();
-    }
+    if (!menuOpen) return;
+    const release = acquireOverlayScrollLock();
     return () => {
-      clearDocumentScrollLock();
-      getLenisController()?.start?.();
+      release();
     };
   }, [menuOpen]);
 
@@ -602,7 +596,7 @@ const Navbar = () => {
           onClick={() => setMenuOpen(false)}
         />
 
-        <div className="nf-overlay__panel">
+        <div className="nf-overlay__panel" data-overlay-scroll="true">
           {/* Spacer allowing persistent fixed navbar (AD▪ logo, Let's talk CTA, ✕ button) to sit cleanly on top */}
           <div className="nf-overlay__spacer" aria-hidden="true" />
 

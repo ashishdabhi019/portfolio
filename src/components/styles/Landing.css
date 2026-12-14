@@ -288,6 +288,7 @@
 
 .landing-cta-secondary {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -295,7 +296,7 @@
   padding: 0 32px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
+  background: #0d0f15;
   color: #ffffff;
   font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16px;
@@ -331,9 +332,10 @@
 }
 
 [data-theme="light"] .landing-cta-secondary {
-  border-color: rgba(11, 12, 16, 0.18);
-  background: rgba(255, 255, 255, 0.45);
+  border-color: rgba(11, 12, 16, 0.14);
+  background: #ffffff;
   color: #0b0c10;
+  box-shadow: 0 2px 10px rgba(11, 12, 16, 0.04);
 }
 
 [data-theme="light"] .landing-cta-secondary::before {

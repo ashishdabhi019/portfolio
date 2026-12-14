@@ -743,6 +743,9 @@
 .nf-overlay {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  overscroll-behavior: contain;
   z-index: 100000;
   pointer-events: none;
   visibility: hidden;
@@ -755,11 +758,14 @@
   transition: visibility 0s 0s;
 }
 
-/* Semi-transparent backdrop */
+/* Solid canvas extending past Safari safe areas so edge bars never sample grey dimming */
 .nf-overlay__backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  top: -120px;
+  right: 0;
+  bottom: -140px;
+  left: 0;
+  background: #08090d;
   opacity: 0;
   transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -768,12 +774,15 @@
 /* Panel emerges & collapses smoothly from the top-right corner */
 .nf-overlay__panel {
   position: absolute;
-  inset: 0 0 0 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background: #08090d;
   display: flex;
   flex-direction: column;
-  padding: 0;
+  padding: 0 0 max(28px, env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
 
@@ -821,8 +830,8 @@
 
 /* Spacer allowing persistent fixed navbar (AD▪ logo, Let's talk CTA, ✕ button) to sit cleanly on top */
 .nf-overlay__spacer {
-  height: 66px;
-  min-height: 66px;
+  height: calc(66px + env(safe-area-inset-top, 0px));
+  min-height: calc(66px + env(safe-area-inset-top, 0px));
   width: 100%;
   flex-shrink: 0;
 }
@@ -832,7 +841,7 @@
    of mobile overlay with ZERO ghosting, zero overlap, and 0px movement */
 .nf-nav--menu-open {
   z-index: 100002 !important;
-  padding: 0 !important;
+  padding: env(safe-area-inset-top, 0px) 0 0 !important;
   background: transparent !important;
   pointer-events: none !important;
 }
@@ -926,7 +935,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 0;
+  padding: clamp(13px, 2vh, 18px) 0;
 }
 
 .nf-overlay__link {
@@ -969,13 +978,13 @@
 
 /* THEME and ACCENT sections */
 .nf-overlay__section {
-  margin-top: 28px;
+  margin-top: clamp(18px, 3vh, 28px);
   padding: 0 20px;
   flex-shrink: 0;
 }
 
 .nf-overlay__section:last-of-type {
-  margin-bottom: max(40px, env(safe-area-inset-bottom));
+  margin-bottom: max(24px, env(safe-area-inset-bottom, 0px));
 }
 
 .nf-overlay__section-title {
@@ -1191,7 +1200,7 @@
 
 /* ════════════════════ LIGHT THEME MOBILE OVERLAY ════════════════════ */
 [data-theme="light"] .nf-overlay__backdrop {
-  background: rgba(0, 0, 0, 0.25) !important;
+  background: #F5F1EE !important;
 }
 
 [data-theme="light"] .nf-overlay__panel {
@@ -1413,7 +1422,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    padding: 0;
+    padding: env(safe-area-inset-top, 0px) 0 0;
     background: transparent;
     transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 999;
@@ -1446,7 +1455,7 @@
 
   /* ── 2. WHILE SCROLLING: Floating capsule dock pill, small from the sides ── */
   .nf-nav--scrolled {
-    padding-top: 10px;
+    padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 6px));
   }
 
   .nf-nav--scrolled .nf-nav__inner {

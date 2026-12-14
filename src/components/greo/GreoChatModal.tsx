@@ -7,11 +7,12 @@ import React, {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { acquireOverlayScrollLock } from "../../utils/sectionNavigation";
 import { IoClose } from "react-icons/io5";
 import { FiArrowUpRight } from "react-icons/fi";
 import { ArrowUp, Check, ChevronDown, Mic, Square } from "lucide-react";
 import { ThinkingOrb, type OrbState } from "thinking-orbs";
-import { greoHeroOrbFrame } from "./greoHeroOrb";
+import { GreoQuestionTyper } from "./GreoQuestionTyper";
 import logoWhite from "../../assets/logo_white.png";
 import logoBlack from "../../assets/logo_black.png";
 import {
@@ -49,6 +50,15 @@ import { GreoDictationBar } from "./GreoDictationBar";
 import { GreoMarkdown } from "./GreoMarkdown";
 import { GreoMessageActions } from "./GreoMessageActions";
 import "./GreoChat.css";
+
+const HERO_TYPING_QUESTIONS = [
+  "Hey. What's on your mind?",
+  "Ask about Ashish's AI work.",
+  "Compare Lumina & Luma AI?",
+  "Explore his core stack?",
+  "Ask about his projects?",
+  "Where did Ashish study?",
+] as const;
 
 interface GreoChatModalProps {
   isOpen: boolean;
@@ -229,36 +239,12 @@ export default function GreoChatModal({ isOpen, onClose }: GreoChatModalProps) {
     return () => clearTimeout(t);
   }, [isOpen]);
 
-  // Lock background portfolio scroll & Lenis cleanly while open
+  // Lock background portfolio scroll cleanly without forcing Safari out of edge-to-edge mode
   useEffect(() => {
-    type LenisWindow = Window & {
-      __lenisInstance?: { stop?: () => void; start?: () => void };
-      lenis?: { stop?: () => void; start?: () => void };
-    };
-    const getLenis = () => {
-      const win = window as LenisWindow;
-      return win.__lenisInstance || win.lenis;
-    };
-
-    let timer: number | undefined;
-    const lenis = getLenis();
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      if (lenis && typeof lenis.stop === "function") lenis.stop();
-    } else {
-      timer = window.setTimeout(() => {
-        document.body.style.overflow = "";
-        document.body.style.overflowY = "";
-        const curr = getLenis();
-        if (curr && typeof curr.start === "function") curr.start();
-      }, 500);
-    }
+    if (!isOpen) return;
+    const release = acquireOverlayScrollLock();
     return () => {
-      if (timer) clearTimeout(timer);
-      document.body.style.overflow = "";
-      document.body.style.overflowY = "";
-      const curr = getLenis();
-      if (curr && typeof curr.start === "function") curr.start();
+      release();
     };
   }, [isOpen]);
 
@@ -294,7 +280,7 @@ export default function GreoChatModal({ isOpen, onClose }: GreoChatModalProps) {
     return () => window.removeEventListener("pointerdown", onPointerDown);
   }, [voiceMenuOpen]);
 
-  // Mobile soft-keyboard adjustment via visualViewport
+  // Mobile soft-keyboard adjustment via visualViewport only when the keyboard is open
   useEffect(() => {
     if (!isOpen || typeof window === "undefined" || !window.visualViewport) {
       setViewportMetrics(null);
@@ -302,7 +288,9 @@ export default function GreoChatModal({ isOpen, onClose }: GreoChatModalProps) {
     }
     const vv = window.visualViewport;
     const syncViewport = () => {
-      if (window.innerWidth <= 834) {
+      const keyboardHeight = window.innerHeight - vv.height;
+      const isKeyboardOpen = window.innerWidth <= 1000 && keyboardHeight > 140;
+      if (isKeyboardOpen) {
         setViewportMetrics({
           height: Math.round(vv.height),
           offsetTop: Math.max(0, Math.round(vv.offsetTop)),
@@ -673,17 +661,11 @@ export default function GreoChatModal({ isOpen, onClose }: GreoChatModalProps) {
     GREO_VOICE_OPTIONS.find((v) => v.id === speechSnap.voiceId) ||
     GREO_VOICE_OPTIONS[0];
 
-  const emptyOrbState: OrbState =
-    micSnap.status === "listening"
-      ? "listening"
-      : micSnap.status === "transcribing"
-        ? "searching"
-        : engineSnap.state === "downloading" ||
-            engineSnap.state === "initializing"
-          ? "connecting"
-          : engineSnap.state === "error" && !quickPortfolioMode
-            ? "breathing"
-            : "working";
+  const isVoiceHeroActive =
+    micSnap.status === "listening" || micSnap.status === "transcribing";
+
+  const voiceHeroOrbState: OrbState =
+    micSnap.status === "transcribing" ? "searching" : "listening";
 
   const isPreparingEngine =
     engineSnap.state === "downloading" || engineSnap.state === "initializing";
@@ -705,7 +687,7 @@ export default function GreoChatModal({ isOpen, onClose }: GreoChatModalProps) {
     >
       <div
         ref={cardRef}
-        className="gm-card greo-chat-card"
+        className={`gm-card greo-chat-card${viewportMetrics !== null ? " is-keyboard-open" : ""}`}
         style={cardInlineStyle}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
@@ -837,31 +819,46 @@ export default function GreoChatModal({ isOpen, onClose }: GreoChatModalProps) {
         <main
           ref={threadRef}
           className="greo-thread"
+          data-overlay-scroll="true"
           onScroll={handleThreadScroll}
         >
           {!activeConversation || activeConversation.messages.length === 0 ? (
             <div className="greo-empty-minimal">
               <div className="greo-empty-hero">
-                <div className="greo-empty-orb-wrap">
-                  <ThinkingOrb
-                    state={emptyOrbState}
-                    size={64}
-                    frame={emptyOrbState === "working" ? greoHeroOrbFrame : undefined}
-                    dots={emptyOrbState === "working" ? 1 : 1.3}
-                    dotSize={emptyOrbState === "working" ? 1 : 1.04}
-                    speed={emptyOrbState === "working" ? 0.9 : 1}
-                    color={accentHex}
-                    theme="auto"
-                    style={{ width: 108, height: 108 }}
-                    aria-label="Greo AI orb"
-                  />
-                </div>
-                <h2 className="greo-empty-heading">
-                  Hey. What would you like to explore?
-                </h2>
-                <p className="greo-empty-caption">
-                  Ask me about Ashish&apos;s work, projects, or skills.
-                </p>
+                {isVoiceHeroActive ? (
+                  <div className="greo-empty-orb-wrap">
+                    <ThinkingOrb
+                      state={voiceHeroOrbState}
+                      size={64}
+                      dots={1.3}
+                      dotSize={1.04}
+                      speed={1}
+                      color={accentHex}
+                      theme="auto"
+                      style={{ width: 108, height: 108 }}
+                      aria-label="Greo voice indicator"
+                    />
+                  </div>
+                ) : (
+                  <div className="greo-hero-logo-wrap">
+                    <img
+                      src={logoWhite}
+                      alt="Greo"
+                      className="greo-hero-logo greo-logo--dark"
+                    />
+                    <img
+                      src={logoBlack}
+                      alt="Greo"
+                      className="greo-hero-logo greo-logo--light"
+                    />
+                  </div>
+                )}
+                <GreoQuestionTyper
+                  as="h2"
+                  questions={HERO_TYPING_QUESTIONS}
+                  active={isVisible}
+                  className="greo-empty-heading"
+                />
               </div>
 
               <div className="greo-prompts-minimal" role="list">
@@ -990,6 +987,7 @@ export default function GreoChatModal({ isOpen, onClose }: GreoChatModalProps) {
             {voiceMenuOpen && (
               <div
                 className="greo-voice-popover"
+                data-overlay-scroll="true"
                 role="listbox"
                 aria-label="Voice selection"
               >

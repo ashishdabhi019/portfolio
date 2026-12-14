@@ -88,8 +88,8 @@
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.72) 0%,
-    rgba(0, 0, 0, 0.42) 64%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.78) 58%,
     rgba(0, 0, 0, 0) 100%
   );
   backdrop-filter: blur(16px) saturate(140%);
@@ -283,8 +283,33 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 34px 0 4px;
+  gap: 10px;
+  padding: 28px 0 4px;
+}
+
+.greo-hero-logo-wrap {
+  position: relative;
+  width: 112px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.greo-hero-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 185px;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(-23deg);
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accentColor, #F97316) 55%, transparent));
+  pointer-events: none;
+  user-select: none;
 }
 
 .greo-empty-orb-wrap {
@@ -304,18 +329,27 @@
 
 .greo-empty-heading {
   margin: 0;
+  min-height: 1.35em;
+  width: 100%;
   font-size: clamp(17.5px, 2vw, 19.5px);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.25;
+  text-align: center;
   color: #ffffff !important;
 }
 
-.greo-empty-caption {
-  margin: -4px 0 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.52) !important;
+.greo-type-caret {
+  display: inline-block;
+  margin-left: 1px;
+  color: var(--accentColor, #f97316);
+  font-weight: 500;
+  animation: greo-caret-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes greo-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
 .greo-prompts-minimal {
@@ -989,9 +1023,9 @@
 [data-theme="light"] .greo-chat-card .greo-minimal-header::before {
   background: linear-gradient(
     180deg,
-    rgba(250, 247, 243, 0.88) 0%,
-    rgba(250, 247, 243, 0.6) 64%,
-    rgba(250, 247, 243, 0) 100%
+    rgba(245, 241, 238, 1) 0%,
+    rgba(245, 241, 238, 0.88) 58%,
+    rgba(245, 241, 238, 0) 100%
   );
 }
 
@@ -1027,6 +1061,10 @@
   color: rgba(11, 12, 16, 0.76);
 }
 
+[data-theme="light"] .greo-chat-card .greo-hero-logo.greo-logo--light {
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--accentColor, #f97316) 44%, transparent)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.14)) !important;
+}
+
 [data-theme="light"] .greo-chat-card .greo-empty-orb-wrap {
   background: radial-gradient(
     circle,
@@ -1037,10 +1075,6 @@
 
 [data-theme="light"] .greo-chat-card .greo-empty-heading {
   color: #0b0c10 !important;
-}
-
-[data-theme="light"] .greo-chat-card .greo-empty-caption {
-  color: rgba(11, 12, 16, 0.56) !important;
 }
 
 [data-theme="light"] .greo-chat-card .greo-prompt-row {
@@ -1163,9 +1197,9 @@
 [data-theme="light"] .greo-chat-card .greo-floated-dock {
   background: linear-gradient(
     180deg,
-    rgba(250, 247, 243, 0) 0%,
-    rgba(250, 247, 243, 0.56) 60%,
-    rgba(250, 247, 243, 0.86) 100%
+    rgba(245, 241, 238, 0) 0%,
+    rgba(245, 241, 238, 0.82) 52%,
+    rgba(245, 241, 238, 1) 100%
   );
 }
 
@@ -1297,46 +1331,80 @@
 @media (max-width: 834px), (max-width: 1024px) and (orientation: portrait), (max-height: 500px) {
   .gm-overlay.greo-chat-overlay {
     overflow: hidden !important;
-    transition: background-color 0s linear 0s;
+    overscroll-behavior: contain;
+    transition: none;
+  }
+
+  /* Overscan fill behind Safari top notch and floating bottom toolbar without pushing dock down */
+  .gm-overlay.greo-chat-overlay::before {
+    content: "";
+    position: fixed;
+    top: -120px;
+    right: 0;
+    bottom: -140px;
+    left: 0;
+    background: #000000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-theme="light"] .gm-overlay.greo-chat-overlay::before {
+    background: #F5F1EE;
   }
 
   .gm-overlay.greo-chat-overlay.gm-overlay--open {
     background: #000000 !important;
-    transition: background-color 0s linear 700ms;
   }
 
   [data-theme="light"] .gm-overlay.greo-chat-overlay.gm-overlay--open {
-    background: #faf7f3 !important;
-    transition: background-color 0s linear 700ms;
+    background: #F5F1EE !important;
+  }
+
+  .gm-overlay.greo-chat-overlay.gm-overlay--open::before {
+    opacity: 1;
   }
 
   .gm-card.greo-chat-card {
-    top: var(--greo-vtop, 0px) !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: auto !important;
+    position: fixed !important;
+    inset: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-    height: var(--greo-vh, 100dvh) !important;
-    max-height: var(--greo-vh, 100dvh) !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: none !important;
     border-radius: 0 !important;
     border: none !important;
-    box-shadow: 0 0 0 2px #000000 !important;
+    background: #000000 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
   }
 
   [data-theme="light"] .gm-card.greo-chat-card {
-    top: var(--greo-vtop, 0px) !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: auto !important;
+    position: fixed !important;
+    inset: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-    height: var(--greo-vh, 100dvh) !important;
-    max-height: var(--greo-vh, 100dvh) !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: none !important;
     border-radius: 0 !important;
     border: none !important;
-    background: #faf7f3 !important;
-    box-shadow: 0 0 0 2px #faf7f3 !important;
+    background: #F5F1EE !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  .gm-card.greo-chat-card.is-keyboard-open,
+  [data-theme="light"] .gm-card.greo-chat-card.is-keyboard-open {
+    top: var(--greo-vtop, 0px) !important;
+    bottom: auto !important;
+    min-height: 0 !important;
+    height: var(--greo-vh, 100dvh) !important;
+    max-height: var(--greo-vh, 100dvh) !important;
   }
 
   .gm-overlay--open .gm-card.greo-chat-card,
@@ -1362,8 +1430,23 @@
     padding: calc(72px + env(safe-area-inset-top, 0px)) 16px calc(112px + env(safe-area-inset-bottom, 0px));
   }
 
+  .greo-hero-logo-wrap {
+    width: 124px;
+    height: 92px;
+  }
+
+  .greo-hero-logo {
+    width: 200px;
+  }
+
   .greo-floated-dock {
-    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 10px max(12px, env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.78) 52%,
+      rgba(0, 0, 0, 0.96) 100%
+    );
   }
 
   .greo-floated-pill {
