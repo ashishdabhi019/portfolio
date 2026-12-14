@@ -8,7 +8,7 @@
   overflow-x: hidden;
   overflow-x: clip;
   background-color: var(--backgroundColor, #07080b);
-  padding: clamp(92px, 11vh, 148px) 0 clamp(78px, 9.5vh, 128px) 0;
+  padding: clamp(104px, 11vh, 124px) 0 clamp(78px, 9.5vh, 120px) 0;
   transition: background-color 0.35s ease;
 
   /* Theme-aware mockup SVG palette (Dark Mode default — warm obsidian) */
@@ -246,6 +246,16 @@
 .wid-card--span-5 .wid-card-visual {
   height: clamp(276px, 27vw, 326px);
   padding: 28px 26px 18px 26px;
+}
+
+.wid-card--span-7 .wid-card-visual {
+  height: auto;
+  min-height: clamp(296px, 27vw, 326px);
+  padding: 32px 26px 24px 26px;
+}
+
+.wid-card--span-7 .wid-visual-center {
+  height: auto;
 }
 
 .wid-card--span-7 .wid-ide-window {
@@ -556,6 +566,7 @@
   background: #151418;
   border: 1px solid var(--wid-mock-border);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+  box-sizing: border-box;
   overflow: hidden;
   isolation: isolate;
 }
@@ -1303,6 +1314,31 @@
     padding: 22px 18px 12px 18px;
   }
 
+  .wid-card--span-7 .wid-card-visual {
+    height: auto;
+    min-height: clamp(256px, 26vw, 288px);
+    padding: 28px 20px 18px 20px;
+  }
+
+  .wid-card--span-7 .wid-ide-window {
+    min-height: 208px;
+  }
+
+  .wid-card--span-7 .wid-ide-bar {
+    height: 28px;
+  }
+
+  .wid-card--span-7 .wid-ide-body {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .wid-card--span-7 .wid-ide-pane {
+    min-height: 154px;
+    padding: 10px 11px;
+    gap: 6px;
+  }
+
   .wid-card--span-4 .wid-card-visual {
     height: clamp(224px, 23vw, 258px);
     padding: 20px 14px 10px 14px;
@@ -1372,6 +1408,12 @@
     padding: 24px 24px 12px;
   }
 
+  .wid-card--span-7 .wid-card-visual {
+    height: auto;
+    min-height: clamp(266px, 34vw, 298px);
+    padding: 30px 24px 22px;
+  }
+
   .wid-card--span-7 .wid-svg,
   .wid-card--span-5 .wid-svg,
   .wid-card--span-4 .wid-svg {
@@ -1400,7 +1442,7 @@
 /* ── Mobile Layout (<= 767px) ── */
 @media only screen and (max-width: 767px) {
   .whatido-section {
-    padding: 72px 0 64px 0;
+    padding: 92px 0 64px 0;
   }
 
   .whatido-eyebrow {
@@ -1427,6 +1469,56 @@
   .wid-card--span-4 .wid-card-visual {
     height: 228px;
     padding: 20px 18px 10px;
+  }
+
+  .wid-card--span-7 .wid-card-visual {
+    height: auto;
+    min-height: 244px;
+    padding: 28px 20px 22px;
+  }
+
+  .wid-card--span-7 .wid-ide-window {
+    min-height: 0;
+  }
+
+  .wid-card--span-7 .wid-ide-bar {
+    height: 28px;
+    padding: 0 12px;
+  }
+
+  .wid-card--span-7 .wid-ide-body {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .wid-card--span-7 .wid-ide-pane {
+    min-height: 150px;
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .wid-card--span-7 .wid-preview-hero {
+    height: 46px;
+    padding: 8px 10px;
+  }
+
+  .wid-card--span-7 .wid-preview-badge {
+    width: 26px;
+    height: 26px;
+  }
+
+  .wid-card--span-7 .wid-mini-card {
+    height: 35px;
+    padding: 7px 8px;
+  }
+
+  .wid-card--span-7 .wid-preview-footer-pill {
+    height: 22px;
+  }
+
+  .wid-card--span-7 .wid-check-fab {
+    width: 24px;
+    height: 24px;
   }
 
   .wid-card-visual--wide {

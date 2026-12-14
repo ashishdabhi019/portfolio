@@ -1,15 +1,14 @@
 .about-section {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: auto;
   overflow-x: hidden;
   overflow-x: clip;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-top: clamp(104px, 13vh, 148px);
-  padding-bottom: clamp(72px, 10vh, 118px);
+  justify-content: flex-start;
+  padding-top: clamp(106px, 11vh, 124px);
+  padding-bottom: clamp(84px, 10.5vh, 124px);
   box-sizing: border-box;
   background-color: var(--backgroundColor);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -125,7 +124,7 @@
   .about-section {
     min-height: auto;
     justify-content: flex-start;
-    padding-top: clamp(84px, 9.5vh, 120px);
+    padding-top: clamp(92px, 9.5vh, 112px);
     padding-bottom: clamp(56px, 6.5vh, 84px);
   }
 
@@ -140,7 +139,7 @@
 @media only screen and (max-width: 767px) {
   .about-section {
     min-height: auto;
-    padding-top: 72px;
+    padding-top: 90px;
     padding-bottom: 56px;
   }
 

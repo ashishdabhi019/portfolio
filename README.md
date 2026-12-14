@@ -1,115 +1,91 @@
-# Ashish Dabhi - Portfolio
-> A stunning, high-performance 3D interactive portfolio built with React and Three.js.
+# Ashish Dabhi — Portfolio & Greo Local AI
 
-## 🚀 Live Demo
-[https://www.ashishdabhi.in]
+Personal developer portfolio for **Ashish Dabhi** (`ashishdabhi.in`), featuring custom typography, dark/light theming with selectable accents, interactive 3D and motion showcases, a dedicated `/work` archive, and **Greo** — an in-browser English voice and chat assistant running directly on the visitor's own CPU or GPU.
 
----
-
-## 🛠️ Built With
-
-This project uses a modern web development stack to achieve dynamic 3D rendering and glassmorphism UI:
-
-- **Framework:** React 18 & Vite
-- **Styling:** Vanilla CSS (Glassmorphism, CSS Variables, Flexbox/Grid)
-- **3D Graphics:** 
-  - `three` (WebGL engine)
-  - `@react-three/fiber` (React layer for Three.js)
-  - `@react-three/drei` (Useful helpers for R3F)
-  - `@react-three/rapier` (3D Physics)
-- **Animations:** GSAP (GreenSock Animation Platform) & React Fast Marquee
-- **Icons:** React Icons
-- **Email Integration:** `@emailjs/browser` (Direct browser-to-email contact form)
-- **Analytics:** Vercel Analytics
+Live site: [ashishdabhi.in](https://www.ashishdabhi.in)
 
 ---
 
-## 💻 Getting Started
+## Architecture Highlights
 
-Follow these instructions to get a local copy up and running.
-
-### Prerequisites
-Make sure you have Node.js installed (v18 or higher recommended).
-- [Download Node.js](https://nodejs.org/)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/ashishdabhi019/portfolio.git
-   cd portfolio
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-   *(Note: This project uses `emailjs-browser`, `three`, and `gsap` as core components)*
-
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-   The app will automatically open or be available at `http://localhost:5173`.
+- **Frontend Stack:** React 18, TypeScript, Vite, CSS custom properties (`#07080b` dark / `#F5F1EE` light), React Router (`/` and `/work`)
+- **Motion & Graphics:** Lenis smooth scroll, GSAP ScrollTrigger, Framer Motion, Three.js / React Three Fiber shaders, and `thinking-orbs`
+- **Safari Full-Screen & Safe-Area Support:** `viewport-fit=cover`, `svh`/`dvh` sizing, `overflow-x: clip` sticky containers, dynamic navbar scroll offsets, and `16px` iOS input zoom guards
+- **On-Device Greo AI (100% Client-Side, Zero Paid APIs):**
+  - **Local LLM (`WebLLM` & `Transformers.js`):** Automatically selects WebGPU Qwen3 / Qwen2.5 quantized models on capable GPUs or compact WASM fallbacks on lower-memory devices via Web Workers (`webllmWorker.ts`, `transformersWorker.ts`). Models download lazily only when Greo opens.
+  - **Speech-to-Text (`Whisper`):** English dictation waveform and local Whisper recognition (`small.en` / `base.en` / `tiny.en`) initialized only when the microphone is activated (`sttWorker.ts`).
+  - **Text-to-Speech (`Kokoro-82M`):** Streaming sentence-level voice playback using `onnx-community/Kokoro-82M-v1.0-ONNX` (`Heart` and `Michael` voices) with WebGPU acceleration and WASM `q8` fallback (`ttsWorker.ts`).
+  - **Grounded Portfolio Knowledge:** BM25 snippet retrieval over verified project, career, education, and skill data (`src/data/greoPortfolioKnowledge.json`) with a 15-minute active session window that starts clean on page refresh.
 
 ---
 
-## 🎨 How to Customize for Yourself
+## Project Structure
 
-If you want to use this portfolio as a template for your own site, follow these steps to replace my data with yours:
-
-### 1. Update Personal Data
-Open `src/data/` (or the respective component files) and update the text, links, and project details:
-- **`About.tsx`**: Update your bio and background.
-- **`Career.tsx` / `Work.tsx`**: Add your own project images and descriptions.
-- **`SocialIcons.tsx` & `Contact.tsx`**: Replace my GitHub, LinkedIn, Twitter, and Instagram URLs with your own.
-
-### 2. Configure the Contact Form (EmailJS)
-The contact form works without a backend! You just need to link it to your own email address.
-
-1. Go to [EmailJS](https://www.emailjs.com/) and create a free account.
-2. Add a new **Email Service** (e.g., connect your Gmail) and note the `Service ID`.
-3. Create an **Email Template** using these exact variables: `{{from_name}}`, `{{from_email}}`, `{{mobile}}`, `{{location}}`, `{{message}}`. Note the `Template ID`.
-4. Go to **Account → API Keys** and copy your `Public Key`.
-5. Open `src/components/ContactForm.tsx` and paste these 3 IDs at the top of the file:
-   ```typescript
-   const SERVICE_ID = "YOUR_SERVICE_ID";
-   const TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-   const PUBLIC_KEY = "YOUR_PUBLIC_KEY";
-   ```
-
-### 3. Change Colors & Theming
-The entire site is themed using CSS variables. To change the primary accent color (currently Teal/Cyan) or background:
-
-Open `src/index.css` and locate the `:root` variables block at the top:
-```css
-:root {
-  --accentColor: #5eead4; /* Change this hex to your preferred brand color */
-  --backgroundColor: #0a0e17; /* Change the dark background theme */
-}
+```text
+portfolio/
+├── public/                     # Static icons, manifests, resume PDF, 404 fallback, images
+├── src/
+│   ├── App.tsx                 # Routes (/, /work, legacy /greo redirect) & Lenis route reset
+│   ├── index.css               # Global theme tokens, Safari viewport rules, base layout
+│   ├── components/
+│   │   ├── Navbar.tsx          # Floating pill navigation, theme/accent popover, mobile drawer
+│   │   ├── Landing.tsx         # Hero section
+│   │   ├── About.tsx           # Bio and engineering overview
+│   │   ├── WhatIDo.tsx         # Core AI & full-stack capabilities
+│   │   ├── Work.tsx            # Pinned desktop horizontal showcase + mobile card stack
+│   │   ├── WorkPage.tsx        # Dedicated /work portfolio archive
+│   │   ├── TechStack.tsx       # Technology layers visualization
+│   │   ├── Career.tsx          # Experience timeline
+│   │   ├── ContactForm.tsx     # EmailJS appointment form with country code picker
+│   │   ├── Footer.tsx          # Footer links, resume modal/download, and layout matching
+│   │   ├── GreoPage.tsx        # Floating Greo pill button and lazy chat modal trigger
+│   │   ├── greo/               # Greo chat interface, markdown renderer, dictation & voice actions
+│   │   └── styles/             # Component stylesheets
+│   ├── data/
+│   │   ├── greoPortfolioKnowledge.json  # Verified bio, education, projects, and FAQ data
+│   │   ├── projectsData.ts              # Portfolio project definitions and metadata
+│   │   └── formOptions.ts               # Country calling codes for the contact form
+│   ├── services/greo/          # Device detection, model catalog, RAG, LLM/STT/TTS workers
+│   └── utils/                  # Dynamic cursor tinting and viewport-aware section scrolling
+├── server.js                   # Optional Express + Cloudinary API for the photo gallery modal
+└── vite.config.ts              # Vite build config, dev WASM middleware, and /api proxy
 ```
 
-### 4. 3D Elements & Physics
-The interactive 3D elements are handled by `@react-three/fiber` and `@react-three/rapier`. You can modify the models, physics boundaries, or lighting in the `TechStack` component or any specific 3D component files inside `src/`.
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** v18+
+
+### Install & Run
+
+```bash
+git clone https://github.com/ashishdabhi019/portfolio.git
+cd portfolio
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+### Available Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite dev server (includes ONNX Runtime `.wasm`/`.mjs` middleware for Greo workers) |
+| `npm run server` | Start optional Express server on port `3001` (`server.js`) |
+| `npm run dev:all` | Run Vite and Express together via `concurrently` |
+| `npm run build` | Type-check (`tsc -b`) and build production bundle to `dist/` |
+| `npm run lint` | Run ESLint across the repository |
+| `npm run preview` | Preview the built production `dist/` site locally |
+| `npm run deploy` | Build and publish `dist/` via `gh-pages` |
 
 ---
 
-## 📦 Deployment
+## Configuration Notes
 
-When you're ready to deploy to production (Vercel, Netlify, GitHub Pages, etc.):
-
-1. Run the build command:
-   ```bash
-   npm run build
-   ```
-2. The optimized production-ready files will be generated in the `dist/` folder.
-3. Deploy the `dist/` folder to your hosting provider.
-
----
-
-## 📄 License
-This project is open-source and available under the MIT License. You are free to use it, modify it, and distribute it as long as you provide attribution.
-
----
-
-*Designed and Developed by [Ashish Dabhi](https://github.com/ashishdabhi019)*
+- **Contact Form (EmailJS):** Update `SERVICE_ID`, `TEMPLATE_ID`, `AUTO_REPLY_TEMPLATE_ID`, and `PUBLIC_KEY` in `src/components/ContactForm.tsx` to connect your own EmailJS account and templates.
+- **Portfolio Content & Greo Answers:** Edit `src/data/projectsData.ts` for UI cards and `src/data/greoPortfolioKnowledge.json` for Greo's grounded factual answers.
+- **Static Hosting Deployment:** Deploy the generated `dist/` output directly to GitHub Pages (`npm run deploy`), Cloudflare Pages, or Vercel. No backend server is required for Greo AI inference.

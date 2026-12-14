@@ -1,7 +1,7 @@
 /**
- * Generates an SVG Data URI for the geometric arrow cursor matching the site accent color.
+ * Builds an inline SVG cursor URI tinted to the active accent color.
  */
-export function lightenHex(hex: string, percent: number = 22): string {
+function lightenHex(hex: string, percent: number = 22): string {
   let c = hex.replace("#", "");
   if (c.length === 3) c = c.split("").map((ch) => ch + ch).join("");
   const num = parseInt(c, 16);
@@ -12,7 +12,7 @@ export function lightenHex(hex: string, percent: number = 22): string {
   return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
 }
 
-export function buildCursorSvgUri(primaryHex: string, lightHex?: string): string {
+function buildCursorSvgUri(primaryHex: string, lightHex?: string): string {
   const primary = primaryHex || "#F97316";
   const light = lightHex || lightenHex(primary, 22);
 

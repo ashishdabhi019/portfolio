@@ -1,14 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Geist+Mono:wght@400..700&family=Geist:wght@100..900&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@1,400..700&display=swap");
 @import "./components/styles/Cursor.css";
 
-/* iOS Safari viewport, safe-area, and edge-to-edge fix */
+/* ─── Safari Viewport & Edge-to-Edge Base ───────────────────────────────────── */
 html {
   width: 100%;
   min-height: 100%;
   background-color: var(--backgroundColor);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 0;
 }
 
 html.lenis-smooth {
@@ -29,26 +29,24 @@ body {
 #root {
   width: 100%;
   min-height: 100%;
+  /* clip preserves position:sticky on desktop #work while blocking horizontal drift */
   overflow-x: hidden;
   overflow-x: clip;
   background-color: var(--backgroundColor);
 }
 
-/* Keep Safari overscroll background consistent */
+/* Keep Safari rubber-band overscroll horizontally locked */
 html,
 body {
   overscroll-behavior-x: none;
 }
 
-/* Stable small viewport height so iOS Safari toolbar transitions don't shift sections */
+/* Stable small viewport height prevents jump when Safari toolbars collapse */
 :root {
   --vh: 100vh;
   --vh: 100svh;
-}
 
-:root {
   font-family: "Geist", sans-serif;
-
   font-optical-sizing: auto;
   font-style: normal;
   line-height: 1.5;
@@ -64,12 +62,13 @@ body {
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
+
   --accentColor: #F97316;
   --accentColorLight: #FB923C;
   --backgroundColor: #07080b;
   --textColor: #eae5ec;
 
-  /* ── Unified Site-Wide Grid & Gutter Tokens ─────────────────── */
+  /* Unified site-wide grid and gutter tokens */
   --site-max-width: 1680px;
   --site-padding-x: clamp(24px, 4vw, 64px);
   --site-gutter: max(var(--site-padding-x), calc((100vw - var(--site-max-width)) / 2 + var(--site-padding-x)));
@@ -77,7 +76,7 @@ body {
   --cMaxWidth: var(--site-max-width);
 }
 
-/* ─── Global Smooth Theme Transitions ───────────────────────── */
+/* ─── Smooth Theme Color Transitions ────────────────────────────────────────── */
 html,
 body,
 #root,
@@ -86,13 +85,14 @@ body,
 .nf-nav__inner,
 .nf-card,
 .nf-links-wrapper {
-  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s ease,
-              box-shadow 0.35s ease;
+  transition:
+    background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-/* ─── Light Mode Theme Tokens ───────────────────────────────── */
+/* ─── Light & Dark Theme Tokens ─────────────────────────────────────────────── */
 [data-theme="light"],
 [data-theme="light"] body,
 [data-theme="light"] #root {
@@ -113,7 +113,6 @@ body,
   color: #0b0c10;
 }
 
-/* ─── Dark Mode Theme Tokens ────────────────────────────────── */
 [data-theme="dark"],
 [data-theme="dark"] body,
 [data-theme="dark"] #root {
@@ -124,12 +123,7 @@ body,
   color-scheme: dark;
 }
 
-@media (max-width: 834px) {
-  html {
-    scroll-padding-top: 140px; /* Accounts for floating mobile navigation pill */
-  }
-}
-
+/* ─── Typography & Layout Containers ────────────────────────────────────────── */
 h1,
 h2,
 h3,
@@ -200,628 +194,6 @@ main {
     --cWidth: 94%;
   }
 }
-
-/* ── Fan stage — fixed height, cards positioned relative to center ── */
-.fan-stage {
-  width: 100vw;
-  max-width: 800px;
-  height: 200px;
-  position: relative;
-  touch-action: none;
-  user-select: none;
-  cursor: grab;
-}
-
-.fan-stage:active {
-  cursor: grabbing;
-}
-
-/* Each icon item — absolute, centred at bottom ── */
-.fan-item {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  margin-left: -40px;
-  /* half card width */
-  width: 80px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  will-change: transform, opacity;
-  transform-origin: bottom center;
-}
-
-/* Card itself - Matches Navbar Pills exactly */
-.fan-card {
-  width: 95px;
-  height: 106px;
-  border-radius: 24px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.5s cubic-bezier(0.32, 0.72, 0, 1), background 0.5s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.5s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.fan-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.18) 0%, transparent 55%);
-  pointer-events: none;
-}
-
-/* Base overlay for subtle, natural color reflection inside the glass */
-.fan-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at center, var(--fan-color, #ffffff) 0%, transparent 70%);
-  opacity: 0.08;
-  /* Barely there, highly refined tint */
-  pointer-events: none;
-  mix-blend-mode: color-dodge;
-  transition: opacity 0.5s ease;
-}
-
-/* User wants no artificial shine streak, so we remove the ::after/shine element */
-.fan-item:hover .fan-card {
-  transform: translateY(-8px) scale(1.06);
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--fan-color, rgba(249, 115, 22, 0.8));
-  box-shadow:
-    0 0 24px var(--fan-color, rgba(249, 115, 22, 0.4)),
-    0 0 16px var(--fan-color, rgba(249, 115, 22, 0.3)),
-    0 16px 48px rgba(0, 0, 0, 0.4);
-}
-
-/* Gemini rainbow border — hover only */
-.fan-item .fan-card.gemini-border::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--angle, 0deg),
-    #4285f4, #9b72cb, #d96570, #fbbc04, #34a853, #4285f4
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 10;
-  transition: opacity 0.4s ease;
-}
-
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes gemini-spin {
-  to { --angle: 360deg; }
-}
-
-.fan-item:hover .fan-card.gemini-border::after {
-  opacity: 1;
-  animation: gemini-spin 2s linear infinite;
-}
-
-.fan-item:hover .fan-card.gemini-border {
-  border-color: transparent !important;
-  box-shadow:
-    var(--glass-shadow),
-    0 0 30px rgba(66, 133, 244, 0.45),
-    0 0 45px rgba(155, 114, 203, 0.35),
-    0 0 30px rgba(217, 101, 112, 0.35),
-    0 16px 48px rgba(0, 0, 0, 0.4) !important;
-}
-
-.fan-item:hover .fan-glow {
-  opacity: 0.15;
-  /* Glow subtly intensifies inside the glass */
-}
-
-.fan-icon {
-  width: 44px;
-  height: 44px;
-  font-size: 44px;
-  position: relative;
-  z-index: 1;
-  /* Clean drop shadow for the icon against the frosted glass */
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
-  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.fan-item:hover .fan-icon {
-  transform: scale(1.1) translateY(-2px);
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
-}
-
-.fan-label {
-  font-size: 10px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.75);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* Drag hint */
-.ring-hint {
-  font-size: 11px;
-  color: rgba(249, 115, 22, 0.4);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin: 10px 0 0;
-  font-weight: 500;
-}
-/* ─── Universal Tooltips ────────────────────────────────────────────────────── */
-[data-tooltip] {
-  position: relative;
-}
-
-[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  background: #2a2a2a;
-  color: #ffffff;
-  padding: 10px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 11px;
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  z-index: 10000;
-}
-
-[data-tooltip]:hover::after {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* ─── Universal Tooltip Positions ────────────────────────────────────────── */
-.tooltip-top[data-tooltip]::after {
-  bottom: calc(100% + 5px);
-  left: 50%;
-  transform: translateX(-50%) translateY(0);
-}
-.tooltip-top[data-tooltip]:hover::after {
-  transform: translateX(-50%) translateY(-5px);
-}
-
-.tooltip-right[data-tooltip]::after {
-  left: calc(100% + 5px);
-  top: 50%;
-  transform: translateX(0) translateY(-50%);
-  bottom: auto;
-}
-.tooltip-right[data-tooltip]:hover::after {
-  transform: translateX(5px) translateY(-50%);
-}
-
-.tooltip-bottom[data-tooltip]::after {
-  top: calc(100% + 5px);
-  left: 50%;
-  transform: translateX(-50%) translateY(0);
-}
-.tooltip-bottom[data-tooltip]:hover::after {
-  transform: translateX(-50%) translateY(5px);
-}
-
-/* ─── Greo Floating Button ─────────────────────────────────────────────────── */
-#greo-trigger-wrapper {
-  position: fixed;
-  right: 30px;
-  bottom: 25px;
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  z-index: 99998;
-  cursor: pointer;
-  text-decoration: none;
-  border-radius: 100px;
-  padding: 5px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  transition: 
-    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
-    padding 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-#greo-trigger-wrapper.is-open,
-#greo-trigger-wrapper.is-active {
-  pointer-events: none !important;
-  opacity: 0 !important;
-  transform: translateY(12px) scale(0.9) !important;
-}
-
-#greo-trigger-wrapper:hover,
-#greo-trigger-wrapper.is-hovered {
-  padding: 5px 24px 5px 5px;
-}
-
-/* Greo unified glass surface */
-.greo-trigger-bg {
-  position: absolute;
-  inset: 0;
-  border-radius: 100px;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.greo-pill-glass {
-  width: 100% !important;
-  height: 100% !important;
-  border-radius: 100px !important;
-}
-
-/* ─── Greo Border Shine Beam (Traveling around the rounded perimeter) ─────── */
-.greo-border-shine {
-  box-sizing: border-box;
-  position: absolute;
-  inset: 0;
-  border-radius: 100px;
-  padding: 1.5px;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  z-index: 2;
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-#greo-trigger-wrapper:hover .greo-border-shine,
-#greo-trigger-wrapper.is-hovered .greo-border-shine {
-  opacity: 1;
-}
-
-.greo-border-shine-core {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 440px;
-  height: 440px;
-  margin-top: -220px;
-  margin-left: -220px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 230deg,
-    color-mix(in srgb, var(--accentColor, #F97316) 15%, transparent) 260deg,
-    color-mix(in srgb, var(--accentColor, #F97316) 50%, transparent) 295deg,
-    var(--accentColor, #F97316) 335deg,
-    color-mix(in srgb, var(--accentColor, #F97316) 75%, #ffffff) 352deg,
-    #ffffff 360deg
-  );
-  animation: greo-beam-spin 3.2s linear infinite;
-  will-change: transform;
-}
-
-/* ─── Greo Border Ambient Glow (Soft diffused accent halo) ─────────────────── */
-.greo-border-glow {
-  position: absolute;
-  inset: -6px;
-  border-radius: 100px;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  z-index: 0;
-  filter: blur(10px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-#greo-trigger-wrapper:hover .greo-border-glow,
-#greo-trigger-wrapper.is-hovered .greo-border-glow {
-  opacity: 0.95;
-}
-
-.greo-border-glow-core {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 440px;
-  height: 440px;
-  margin-top: -220px;
-  margin-left: -220px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 250deg,
-    color-mix(in srgb, var(--accentColor, #F97316) 25%, transparent) 285deg,
-    color-mix(in srgb, var(--accentColor, #F97316) 75%, transparent) 325deg,
-    var(--accentColor, #F97316) 348deg,
-    #ffffff 360deg
-  );
-  animation: greo-beam-spin 3.2s linear infinite;
-  will-change: transform;
-}
-
-@keyframes greo-beam-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-#greo-ring-btn {
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  position: relative;
-  z-index: 3;
-  border: none;
-  outline: none;
-  background: transparent;
-  box-shadow: none;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  overflow: visible;
-  flex-shrink: 0;
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-#greo-ring-btn .greo-mob-logo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  width: 140px;
-  transform: translate(-50%, -50%) rotate(-23deg);
-}
-
-.greo-mob-logo {
-  display: block;
-  width: 140px;
-  height: auto;
-  opacity: 0.9;
-  filter: drop-shadow(0 0 12px rgba(255,255,255,0.3));
-  flex-shrink: 0;
-  margin: 0;
-  pointer-events: none !important;
-}
-
-/* Greo button theme-specific logo toggle */
-.greo-logo--light {
-  display: none !important;
-}
-
-.greo-logo--dark {
-  display: block !important;
-}
-
-[data-theme="light"] .greo-logo--dark {
-  display: none !important;
-}
-
-[data-theme="light"] .greo-logo--light {
-  display: block !important;
-  opacity: 0.95;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15)) !important;
-}
-
-#greo-trigger-label {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 2px;
-  max-width: 0;
-  opacity: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  pointer-events: auto;
-  transform: translateX(12px);
-  margin-left: 0;
-  transition: 
-    max-width 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    margin-left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-#greo-trigger-wrapper:hover #greo-ring-btn,
-#greo-trigger-wrapper.is-hovered #greo-ring-btn {
-  transform: scale(1.02);
-  background: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-
-#greo-trigger-wrapper:hover #greo-trigger-label,
-#greo-trigger-wrapper.is-hovered #greo-trigger-label {
-  max-width: 180px;
-  opacity: 1;
-  transform: translateX(0);
-  margin-left: 14px;
-}
-
-.greo-label-title {
-  font-family: "Geist", -apple-system, sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
-  color: #ffffff;
-  line-height: 1.2;
-}
-
-[data-theme="light"] .greo-label-title {
-  color: #0b0c10;
-}
-
-.greo-label-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: "Geist Mono", monospace, sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.6px;
-  color: rgba(255, 255, 255, 0.45);
-  text-transform: uppercase;
-  line-height: 1.2;
-}
-
-.greo-status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8), 0 0 2px #10B981;
-  flex-shrink: 0;
-  display: inline-block;
-  animation: greo-dot-pulse 2s ease-in-out infinite;
-}
-
-@keyframes greo-dot-pulse {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(0.9);
-    box-shadow: 0 0 4px rgba(16, 185, 129, 0.6);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.95), 0 0 2px #34d399;
-  }
-}
-
-[data-theme="light"] .greo-label-status {
-  color: #64748b;
-}
-
-[data-theme="light"] .greo-status-dot {
-  background: #059669;
-  box-shadow: 0 0 6px rgba(5, 150, 105, 0.6);
-}
-
-@media (max-width: 1024px) and (orientation: portrait) {
-  #greo-trigger-wrapper {
-    right: 24px;
-    left: auto;
-    bottom: 25px;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    transition: 
-      opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  #greo-trigger-wrapper:hover,
-  #greo-trigger-wrapper.is-hovered {
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-  }
-  #greo-ring-btn {
-    width: 48px;
-    height: 48px;
-  }
-  #greo-trigger-label {
-    display: none !important;
-  }
-  .greo-border-shine,
-  .greo-border-glow {
-    display: none !important;
-  }
-}
-
-@media (max-width: 834px) {
-  #greo-trigger-wrapper {
-    right: 24px;
-    left: auto;
-    bottom: 25px;
-    gap: 0;
-    flex-direction: row;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    transition: 
-      opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  #greo-trigger-wrapper:hover,
-  #greo-trigger-wrapper.is-hovered {
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-  }
-  #greo-ring-btn {
-    width: 62px;
-    height: 62px;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    animation: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  #greo-ring-btn:active {
-    transform: scale(0.92);
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
-  }
-  #greo-ring-btn .greo-mob-logo {
-    position: absolute !important;
-    top: 50% !important;
-    left: 50% !important;
-    width: 125px !important;
-    height: auto;
-    opacity: 0.9;
-    filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
-    transform: translate(-50%, -50%) rotate(-23deg) !important;
-    flex-shrink: 0;
-    margin: 0;
-  }
-  #greo-trigger-label {
-    display: none !important;
-  }
-  .greo-border-shine,
-  .greo-border-glow {
-    display: none !important;
-  }
-}
-
 
 /* ─── Prevent iOS Safari Viewport Auto-Zoom on Input Focus ──────────────────── */
 input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]),

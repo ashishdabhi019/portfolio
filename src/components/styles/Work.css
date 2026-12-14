@@ -16,6 +16,7 @@
   width: 100%;
   height: 100vh;
   height: 100svh;
+  padding-top: 56px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -178,7 +179,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  filter: brightness(0.95) contrast(1.04);
+  filter: contrast(1.02);
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -191,19 +192,36 @@
   transform: scale(1.035);
 }
 
-/* Subtle bottom vignette gradient — preserves full image visibility while keeping text legible */
+/* Smooth lower-third eased scrim for photo cards — keeps upper/mid photography bright and vivid */
 .work-card-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
     rgba(8, 9, 13, 0) 0%,
-    rgba(8, 9, 13, 0) 48%,
-    rgba(8, 9, 13, 0.22) 70%,
-    rgba(8, 9, 13, 0.48) 88%,
-    rgba(8, 9, 13, 0.62) 100%
+    rgba(8, 9, 13, 0) 62%,
+    rgba(8, 9, 13, 0.08) 73%,
+    rgba(8, 9, 13, 0.24) 84%,
+    rgba(8, 9, 13, 0.44) 94%,
+    rgba(8, 9, 13, 0.56) 100%
   );
   pointer-events: none;
+}
+
+/* Dark Mode UI mockup cards: feather bottom smoothly into the #0b0d14 mockup base canvas */
+.work-card--mockup {
+  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+}
+
+.work-card--mockup .work-card-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 13, 20, 0) 0%,
+    rgba(11, 13, 20, 0) 62%,
+    rgba(11, 13, 20, 0.48) 76%,
+    rgba(11, 13, 20, 0.86) 90%,
+    rgba(11, 13, 20, 0.96) 100%
+  );
 }
 
 /* Card Number: Lower-right corner position in Archivo display */
@@ -400,6 +418,38 @@
   border: none !important;
 }
 
+/* Light Mode UI mockup cards: feather bottom smoothly into matching warm cream surface with crisp dark ink */
+[data-theme="light"] .work-card--mockup {
+  background-color: #f4efe9;
+  border: 1px solid rgba(11, 12, 16, 0.09) !important;
+}
+
+[data-theme="light"] .work-card--mockup .work-card-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 239, 233, 0) 0%,
+    rgba(244, 239, 233, 0) 62%,
+    rgba(244, 239, 233, 0.56) 76%,
+    rgba(244, 239, 233, 0.9) 90%,
+    rgba(244, 239, 233, 0.98) 100%
+  );
+}
+
+[data-theme="light"] .work-card--mockup .work-card-title {
+  color: #0b0c10 !important;
+  text-shadow: none;
+}
+
+[data-theme="light"] .work-card--mockup .work-card-meta-category {
+  color: rgba(11, 12, 16, 0.62) !important;
+  text-shadow: none;
+}
+
+[data-theme="light"] .work-card--mockup .work-card-number,
+[data-theme="light"] .work-card--mockup .work-card-watermark {
+  color: rgba(11, 12, 16, 0.14) !important;
+}
+
 [data-theme="light"] .work-card--view-all {
   background-color: #F5F1EE !important;
   border: 1px solid rgba(11, 12, 16, 0.12) !important;
@@ -415,17 +465,17 @@
   color: #0b0c10 !important;
 }
 
-[data-theme="light"] .work-card-title {
+[data-theme="light"] .work-card--photo .work-card-title {
   color: #ffffff !important;
 }
 
-[data-theme="light"] .work-card-meta-category {
-  color: rgba(255, 255, 255, 0.65) !important;
+[data-theme="light"] .work-card--photo .work-card-meta-category {
+  color: rgba(255, 255, 255, 0.78) !important;
 }
 
-[data-theme="light"] .work-card-number,
-[data-theme="light"] .work-card-watermark {
-  color: rgba(255, 255, 255, 0.22) !important;
+[data-theme="light"] .work-card--photo .work-card-number,
+[data-theme="light"] .work-card--photo .work-card-watermark {
+  color: rgba(255, 255, 255, 0.24) !important;
 }
 
 /* ════════════════════ RESPONSIVE ADAPTATIONS ═══════════════════ */
@@ -456,7 +506,7 @@
   .work-section {
     position: relative !important;
     height: auto !important;
-    padding: clamp(70px, 9vw, 110px) 0 clamp(80px, 10vw, 120px) !important;
+    padding: clamp(92px, 9vw, 115px) 0 clamp(80px, 10vw, 120px) !important;
     overflow: visible !important;
   }
 
@@ -627,7 +677,7 @@
 /* iPad Vertical / Portrait only (iPad Mini 768x1024, iPad Air, iPad Pro 13" 1032x1376) */
 @media (min-width: 601px) and (max-width: 1050px) and (orientation: portrait) {
   .work-section {
-    padding: clamp(80px, 10vw, 120px) 0 clamp(90px, 11vw, 130px) !important;
+    padding: clamp(94px, 10vw, 120px) 0 clamp(90px, 11vw, 130px) !important;
   }
 
   .work-horizontal-track {
@@ -725,7 +775,7 @@
 /* Mobile Phones (iPhone, Android) */
 @media (max-width: 600px) {
   .work-section {
-    padding: 50px 0 70px !important;
+    padding: 90px 0 70px !important;
   }
 
   .work-horizontal-track {

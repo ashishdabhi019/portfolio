@@ -21,6 +21,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLoading } from "../context/LoadingProvider";
 import { setAllTimeline } from "./utils/GsapScroll";
+import { getOptimalSectionOffset, scrollToSection } from "../utils/sectionNavigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -118,6 +119,12 @@ const MainContainer = () => {
     }
 
     let scrollTimer: number | undefined;
+    let settleTimer: number | undefined;
+    let userScrolled = false;
+    const markUserScrolled = () => {
+      userScrolled = true;
+    };
+
     if (!startedWithLoading.current) {
       startedWithLoading.current = true;
       void import("./utils/initialFX").then((mod) => {
@@ -127,22 +134,51 @@ const MainContainer = () => {
 
     lenis.start();
     if (scrollTarget) {
+      window.addEventListener("wheel", markUserScrolled, { passive: true, once: true });
+      window.addEventListener("touchstart", markUserScrolled, { passive: true, once: true });
+
       scrollTimer = window.setTimeout(() => {
-        const el = document.querySelector(scrollTarget);
-        if (el) {
-          lenis.scrollTo(el as HTMLElement, {
-            duration: 1.1,
-            offset: scrollTarget === "#contact-form" ? 0 : -80,
-          });
-        }
-      }, 180);
+        ScrollTrigger.refresh();
+        const el = document.querySelector<HTMLElement>(scrollTarget);
+        const initialTargetY = el
+          ? Math.max(
+              0,
+              window.scrollY +
+                el.getBoundingClientRect().top +
+                getOptimalSectionOffset(el),
+            )
+          : null;
+
+        scrollToSection(scrollTarget, { duration: 1.0 });
+
+        // Re-align only if dynamic Work horizontal width shifted downstream section bounds
+        settleTimer = window.setTimeout(() => {
+          if (userScrolled || initialTargetY === null) return;
+          const settledEl = document.querySelector<HTMLElement>(scrollTarget);
+          if (!settledEl) return;
+          const settledTargetY = Math.max(
+            0,
+            window.scrollY +
+              settledEl.getBoundingClientRect().top +
+              getOptimalSectionOffset(settledEl),
+          );
+          if (Math.abs(settledTargetY - initialTargetY) > 20) {
+            scrollToSection(scrollTarget, { duration: 0.45 });
+          }
+        }, 520);
+      }, 120);
     } else {
       lenis.scrollTo(0, { immediate: true });
     }
 
     return () => {
+      window.removeEventListener("wheel", markUserScrolled);
+      window.removeEventListener("touchstart", markUserScrolled);
       if (scrollTimer !== undefined) {
         window.clearTimeout(scrollTimer);
+      }
+      if (settleTimer !== undefined) {
+        window.clearTimeout(settleTimer);
       }
     };
   }, [isLoading, location.state]);

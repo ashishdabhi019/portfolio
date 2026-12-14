@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Particles from "./Particles/Particles";
 import "./styles/Landing.css";
+import { scrollToSection } from "../utils/sectionNavigation";
 
 const HERO_WORDS = [
   "intelligent",
@@ -33,23 +34,7 @@ const Landing = () => {
   const activeShapeIndex = Math.floor(stepCount / 2);
 
   const handleContactScroll = () => {
-    const lenis = (
-      window as unknown as {
-        __lenisInstance?: {
-          scrollTo: (
-            target: string | number | HTMLElement,
-            options?: { offset?: number; immediate?: boolean }
-          ) => void;
-        };
-      }
-    ).__lenisInstance;
-
-    const target = document.getElementById("contact-form");
-    if (lenis && target) {
-      lenis.scrollTo(target, { offset: 0, immediate: false });
-      return;
-    }
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToSection("#contact-form", { duration: 1.1 });
   };
 
   const handleExploreWork = () => {

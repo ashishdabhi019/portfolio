@@ -2,6 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./styles/Navbar.css";
 import { applyCursorAccent } from "../utils/cursor";
+import {
+  clearDocumentScrollLock,
+  getLenisController,
+  resolveActiveSectionHref,
+  scrollToSection,
+} from "../utils/sectionNavigation";
 
 /* ─── nav sections ─────────────────────────────────────────────── */
 const NAV_LINKS = [
@@ -9,7 +15,7 @@ const NAV_LINKS = [
   { label: "Skills", href: "#whatido" },
   { label: "Work", href: "#work" },
   { label: "Career", href: "#career" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "#contact-form" },
 ];
 
 const MOBILE_LINKS = [
@@ -42,10 +48,11 @@ const Navbar = () => {
     "Dark",
   );
   const [activeAccent, setActiveAccent] = useState<string>("#F97316");
+  const [activeSection, setActiveSection] = useState<string>("#");
 
   const popoverRef = useRef<HTMLDivElement>(null);
-  const lastY = useRef(0);
   const ticking = useRef(false);
+  const pendingScrollTargetRef = useRef<{ href: string; until: number } | null>(null);
 
   /* ── theme handling (Dark / Light / Auto) with smooth switching ── */
   const applyResolvedTheme = (resolved: "dark" | "light") => {
@@ -197,52 +204,74 @@ const Navbar = () => {
     };
   }, [themeOpen]);
 
-  /* ── scroll: transparent at top → frosted-glass when scrolled ── */
+  /* ── scroll: transparent at top → frosted-glass & accurate scroll-spy ── */
   /* navbar NEVER hides — always stays visible                       */
   useEffect(() => {
+    const syncNavScrollState = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+
+      if (isWorkPage) {
+        setActiveSection("#work");
+        return;
+      }
+
+      const pending = pendingScrollTargetRef.current;
+      if (pending && Date.now() < pending.until) {
+        setActiveSection(pending.href);
+        return;
+      }
+      pendingScrollTargetRef.current = null;
+      setActiveSection(resolveActiveSectionHref());
+    };
+
     const onScroll = () => {
       if (ticking.current) return;
       ticking.current = true;
       requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 40);
-        lastY.current = y;
+        syncNavScrollState();
         ticking.current = false;
       });
     };
-    setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
-  /* ── lock body scroll smoothly without layout shifts on close ── */
+    const onUserScrollIntent = () => {
+      pendingScrollTargetRef.current = null;
+    };
+
+    syncNavScrollState();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("wheel", onUserScrollIntent, { passive: true });
+    window.addEventListener("touchstart", onUserScrollIntent, { passive: true });
+
+    const lenis = getLenisController();
+    lenis?.on?.("scroll", onScroll);
+
+    const lateSync = window.setTimeout(syncNavScrollState, 300);
+
+    return () => {
+      window.clearTimeout(lateSync);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("wheel", onUserScrollIntent);
+      window.removeEventListener("touchstart", onUserScrollIntent);
+      lenis?.off?.("scroll", onScroll);
+    };
+  }, [isWorkPage, pathname]);
+
+  /* ── lock body scroll smoothly while mobile menu is open ── */
   useEffect(() => {
-    let timer: number | undefined;
-    const lenis = (window as any).__lenisInstance || (window as any).lenis;
+    const lenis = getLenisController();
     if (menuOpen) {
       document.body.style.overflow = "hidden";
-      if (lenis && typeof lenis.stop === "function") {
-        lenis.stop();
-      }
+      lenis?.stop?.();
     } else {
-      // Delay clearing overflow until close animation completes to prevent layout jump
-      timer = window.setTimeout(() => {
-        document.body.style.overflow = "";
-        document.body.style.overflowY = "";
-        const currentLenis = (window as any).__lenisInstance || (window as any).lenis;
-        if (currentLenis && typeof currentLenis.start === "function") {
-          currentLenis.start();
-        }
-      }, 350);
+      clearDocumentScrollLock();
+      lenis?.start?.();
     }
     return () => {
-      if (timer) clearTimeout(timer);
-      document.body.style.overflow = "";
-      document.body.style.overflowY = "";
-      const currentLenis = (window as any).__lenisInstance || (window as any).lenis;
-      if (currentLenis && typeof currentLenis.start === "function") {
-        currentLenis.start();
-      }
+      clearDocumentScrollLock();
+      getLenisController()?.start?.();
     };
   }, [menuOpen]);
 
@@ -277,21 +306,13 @@ const Navbar = () => {
   }, [menuOpen]);
 
   /* ── smooth scroll helper ────────────────────────────────────── */
-  const scrollTo = (href: string) => {
+  const scrollTo = (href: string, fromMobileMenu = false) => {
     setMenuOpen(false);
-    document.body.style.overflow = "";
-    document.body.style.overflowY = "";
-    const lenis = (window as any).__lenisInstance || (window as any).lenis;
-    if (lenis && typeof lenis.start === "function") {
-      lenis.start();
-    }
+    clearDocumentScrollLock();
+
     if (isWorkPage) {
       if (href === "#work") {
-        if (lenis) {
-          lenis.scrollTo(0, { duration: 1.1 });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        scrollToSection("#", { duration: 1.05, delayMs: fromMobileMenu ? 40 : 0 });
         return;
       }
       navigate("/", {
@@ -302,25 +323,16 @@ const Navbar = () => {
       });
       return;
     }
-    if (href === "#") {
-      if (lenis) {
-        lenis.scrollTo(0, { duration: 1.2 });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      return;
-    }
-    if (lenis) {
-      lenis.scrollTo(href, { duration: 1.2, offset: -80 });
-    } else {
-      setTimeout(() => {
-        const el = document.querySelector(href);
-        if (el) {
-          const y = el.getBoundingClientRect().top + window.pageYOffset - 80;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
-      }, 60);
-    }
+
+    pendingScrollTargetRef.current = {
+      href,
+      until: Date.now() + 1250,
+    };
+    setActiveSection(href);
+    scrollToSection(href, {
+      duration: 1.05,
+      delayMs: fromMobileMenu ? 40 : 0,
+    });
   };
 
   /* ── classes ─────────────────────────────────────────────────── */
@@ -596,7 +608,11 @@ const Navbar = () => {
 
           {/* Large numbered navigation links list with divider lines */}
           <nav className="nf-overlay__links" aria-label="Mobile navigation">
-            {MOBILE_LINKS.map(({ num, label, href }, i) => (
+            {MOBILE_LINKS.map(({ num, label, href }, i) => {
+              const isMobileActive = isWorkPage
+                ? label === "Work"
+                : activeSection === href;
+              return (
               <div
                 key={label}
                 className="nf-overlay__row"
@@ -605,10 +621,11 @@ const Navbar = () => {
                 <div className="nf-overlay__item">
                   <a
                     href={href}
-                    className="nf-overlay__link"
+                    className={`nf-overlay__link${isMobileActive ? " is-active" : ""}`}
+                    aria-current={isMobileActive ? "page" : undefined}
                     onClick={(e) => {
                       e.preventDefault();
-                      scrollTo(href);
+                      scrollTo(href, true);
                     }}
                   >
                     <span className="nf-overlay__num">{num}</span>
@@ -616,7 +633,8 @@ const Navbar = () => {
                   </a>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </nav>
 
           {/* THEME segmented capsule toggle with smooth sliding indicator */}

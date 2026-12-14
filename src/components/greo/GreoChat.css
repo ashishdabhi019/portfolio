@@ -1,0 +1,1423 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Greo Chat — Ultra-Minimal Dark Surface + Preserved Logo Header + Floated Pill
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.gm-card.greo-chat-card {
+  background: #000000 !important;
+  color: #f3f4f6;
+  border: none !important;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.78),
+    0 8px 24px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(0, 0, 0, 0.14) !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Masked 1px specular border with warm top-left corner accent & subtle bottom rim */
+.gm-card.greo-chat-card::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 40;
+  background:
+    radial-gradient(
+      82% 44% at 2% 1%,
+      color-mix(in srgb, var(--accentColor, #f97316) 84%, #ffd8be) 0%,
+      color-mix(in srgb, var(--accentColor, #f97316) 62%, rgba(255, 255, 255, 0.14)) 26%,
+      color-mix(in srgb, var(--accentColor, #f97316) 24%, transparent) 60%,
+      transparent 100%
+    ),
+    radial-gradient(
+      96% 24% at 50% 100%,
+      color-mix(in srgb, var(--accentColor, #f97316) 36%, transparent) 0%,
+      color-mix(in srgb, var(--accentColor, #f97316) 14%, transparent) 58%,
+      transparent 100%
+    ),
+    rgba(255, 255, 255, 0.12);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.greo-chat-card .gm-glow {
+  background: radial-gradient(
+    ellipse 58% 34% at 8% 0%,
+    color-mix(in srgb, var(--accentColor, #f97316) 14%, transparent) 0%,
+    color-mix(in srgb, var(--accentColor, #f97316) 4.5%, transparent) 48%,
+    transparent 76%
+  );
+}
+
+/* Theme-aware Greo emblem inside chat header */
+.greo-chat-card .greo-mob-logo.greo-logo--dark {
+  display: block !important;
+  filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.45)) !important;
+}
+
+.greo-chat-card .greo-mob-logo.greo-logo--light {
+  display: none !important;
+}
+
+/* ── Floating Translucent Header (Content scrolls & blurs behind) ────────── */
+.greo-minimal-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px 18px 10px;
+  pointer-events: none;
+}
+
+.greo-minimal-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.42) 64%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+}
+
+.greo-minimal-header > * {
+  pointer-events: auto;
+}
+
+.greo-chat-card .gm-header-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Optically center the tilted 'G' emblem inside its 52px slot with "Greo" */
+.greo-chat-card .gm-logo-icon .greo-mob-logo {
+  top: 54% !important;
+  left: 49% !important;
+}
+
+.greo-chat-card .gm-header-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+.greo-min-title {
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1;
+  display: inline-block;
+  transform: translateY(-1.5px);
+}
+
+@keyframes greo-min-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.greo-chat-card .gm-close-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.greo-chat-card .gm-close-btn:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+/* ── Slim Hairline Progress Indicator ────────────────────────────────────── */
+.greo-hairline-progress {
+  position: absolute;
+  top: 66px;
+  left: 0;
+  right: 0;
+  z-index: 9;
+  padding: 0 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.greo-hairline-bar {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.greo-hairline-fill {
+  height: 100%;
+  background: var(--accentColor, #f97316);
+  transition: width 180ms ease;
+}
+
+.greo-hairline-fill--indeterminate {
+  width: 36%;
+  animation: greo-indeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes greo-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+.greo-hairline-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.greo-hairline-meta > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.greo-hairline-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.greo-hairline-status > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.greo-hairline-cancel {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accentColorLight, #fb923c);
+  cursor: pointer;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+/* ── Thread Area ─────────────────────────────────────────────────────────── */
+.greo-thread {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 76px 18px 116px; /* Leaves visible breathing space above the floating pill while streaming */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 1 !important;
+}
+
+.greo-minimal-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.greo-minimal-link {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accentColorLight, #fb923c);
+  cursor: pointer;
+}
+
+/* ── Clean Minimal Empty State ───────────────────────────────────────────── */
+.greo-empty-minimal {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 16px;
+}
+
+.greo-empty-hero {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 34px 0 4px;
+}
+
+.greo-empty-orb-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accentColor, #F97316) 13%, transparent) 0%,
+    transparent 68%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.greo-empty-heading {
+  margin: 0;
+  font-size: clamp(17.5px, 2vw, 19.5px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: #ffffff !important;
+}
+
+.greo-empty-caption {
+  margin: -4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.52) !important;
+}
+
+.greo-prompts-minimal {
+  width: 100%;
+  margin: 0 0 -28px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.greo-prompt-row {
+  width: 100%;
+  padding: 7px 8px 7px 4px;
+  border-radius: 10px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.greo-prompt-label {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.greo-prompt-arrow {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-left: 5px;
+  opacity: 0.56;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease, color 150ms ease;
+}
+
+.greo-prompt-row:last-child {
+  border-bottom: none;
+}
+
+.greo-prompt-row:hover,
+.greo-prompt-row:focus-visible {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.greo-prompt-row:hover .greo-prompt-arrow,
+.greo-prompt-row:focus-visible .greo-prompt-arrow {
+  transform: translate(2.5px, -2.5px);
+  opacity: 1;
+  color: var(--accentColor, #f97316);
+}
+
+/* ── Conversation Messages (Clean ChatGPT-style) ─────────────────────────── */
+.greo-messages-minimal {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.greo-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+.greo-msg--user {
+  align-items: flex-end;
+}
+
+.greo-user-bubble {
+  max-width: 82%;
+  padding: 10px 15px;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--accentColor, #f97316);
+  color: #ffffff;
+  font-size: 14.5px;
+  line-height: 1.48;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.greo-msg--assistant {
+  align-items: flex-start;
+}
+
+.greo-assistant-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.greo-assistant-clean {
+  width: 100%;
+  color: #eceef2;
+  font-size: 14.5px;
+  line-height: 1.62;
+  padding: 2px 0;
+  transition: opacity 180ms ease;
+}
+
+.greo-assistant-clean.is-error {
+  color: #fca5a5;
+}
+
+.greo-orb-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.greo-orb-status--writing {
+  margin-top: 4px;
+}
+
+.greo-orb-status-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.greo-stream-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.08em;
+  margin-left: 3px;
+  border-radius: 999px;
+  vertical-align: -0.15em;
+  background: var(--accentColor, #f97316);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accentColor, #f97316) 52%, transparent);
+  animation: greo-cursor-blink 0.85s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes greo-cursor-blink {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.45; transform: scaleY(0.88); }
+}
+
+/* ── Copy & Speak Action Toolbar ─────────────────────────────────────────── */
+.greo-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.greo-msg--assistant:hover .greo-msg-actions,
+.greo-msg--assistant:focus-within .greo-msg-actions,
+.greo-msg-actions--pinned {
+  opacity: 1;
+}
+
+@media (hover: none), (max-width: 834px) {
+  .greo-msg-actions {
+    opacity: 1 !important;
+  }
+}
+
+.greo-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.greo-action-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.greo-action-btn:focus-visible {
+  outline: 2px solid var(--accentColor, #f97316);
+  outline-offset: 2px;
+}
+
+.greo-action-btn.is-copied { color: rgba(255, 255, 255, 0.94); }
+.greo-action-btn.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+.greo-action-btn.is-active:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.greo-action-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.greo-action-feedback { font-size: 11px; font-weight: 500; }
+.greo-speech-notice { font-size: 10.5px; color: rgba(255, 255, 255, 0.48); }
+.greo-spin { animation: greo-icon-spin 0.9s linear infinite; }
+
+@keyframes greo-icon-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Markdown & Syntax Highlighting ──────────────────────────────────────── */
+.greo-markdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  word-break: break-word;
+}
+
+.greo-md-p { margin: 0; color: #eceef2 !important; }
+.greo-md-h { margin: 4px 0 2px; color: #ffffff !important; font-weight: 700; line-height: 1.3; }
+.greo-md-h1 { font-size: 17px; }
+.greo-md-h2 { font-size: 15.5px; }
+.greo-md-h3, .greo-md-h4 { font-size: 14.5px; }
+.greo-md-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.greo-md-quote { margin: 2px 0; padding: 4px 10px; border-left: 2px solid var(--accentColor, #f97316); color: rgba(255,255,255,0.78); }
+.greo-md-hr { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 4px 0; }
+.greo-md-inline-code { font-family: "Geist Mono", monospace; font-size: 12.5px; padding: 1px 5px; border-radius: 5px; background: rgba(255,255,255,0.1); color: #fbbf24; }
+.greo-md-link { color: var(--accentColorLight, #fb923c); text-decoration: underline; }
+.greo-md-table-wrap { width: 100%; overflow-x: auto; }
+.greo-md-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.greo-md-table th, .greo-md-table td { padding: 6px 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left; }
+.greo-md-table th { background: rgba(255,255,255,0.06); }
+
+.greo-code-block { border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: #090b10; overflow: hidden; }
+.greo-code-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.08); font-family: "Geist Mono", monospace; font-size: 11px; color: rgba(255,255,255,0.56); }
+.greo-code-copy { display: inline-flex; align-items: center; gap: 5px; background: none; border: none; color: rgba(255,255,255,0.72); font-size: 11px; cursor: pointer; }
+.greo-code-pre { margin: 0; padding: 10px 12px; overflow-x: auto; font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.5; color: #e5e7eb; }
+.greo-tok-keyword { color: #fb923c; }
+.greo-tok-string { color: #86efac; }
+.greo-tok-number { color: #93c5fd; }
+.greo-tok-comment { color: #6b7280; font-style: italic; }
+
+/* ── Floated Translucent Bottom Prompt Bar ──────────────────────────────── */
+.greo-floated-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.28) 60%,
+    rgba(0, 0, 0, 0.52) 100%
+  );
+  pointer-events: none;
+}
+
+.greo-floated-pill {
+  box-sizing: border-box;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+  min-height: 50px;
+  height: auto;
+  padding: 6px 6px 6px 18px;
+  border-radius: 25px;
+  background: rgba(20, 22, 28, 0.72);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.52),
+    0 2px 8px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: border-color 160ms ease, background-color 160ms ease, border-radius 140ms ease;
+}
+
+.greo-floated-pill.is-multiline {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 12px 6px 6px 16px;
+  border-radius: 22px;
+}
+
+.greo-pill-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.greo-floated-pill.is-multiline .greo-pill-actions {
+  width: 100%;
+  justify-content: flex-end;
+  height: 36px;
+}
+
+.greo-floated-pill *,
+.greo-floated-dock {
+  box-sizing: border-box;
+}
+
+.greo-floated-pill:focus-within {
+  background: rgba(24, 26, 34, 0.82);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.greo-composer-input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 36px;
+  max-height: 112px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: "Geist", -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  padding: 7px 4px 7px 0;
+  margin: 0;
+  resize: none;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  scrollbar-width: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.greo-floated-pill.is-multiline .greo-composer-input {
+  width: 100%;
+  flex: none;
+  min-height: 26px;
+  padding: 2px 10px 2px 0;
+}
+
+.greo-composer-input::-webkit-scrollbar {
+  display: none;
+}
+
+.greo-composer-input::placeholder {
+  color: rgba(255, 255, 255, 0.44);
+}
+
+.greo-send-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #0a0b10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.greo-send-btn.is-ready {
+  background: var(--accentColor, #f97316);
+  color: #ffffff;
+}
+
+.greo-send-btn--stop {
+  background: #ffffff;
+  color: #0a0b10;
+}
+
+.greo-send-btn:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* ── In-Pill Inline Voice Selector Ahead of Mic ──────────────────────────── */
+.greo-composer-anchor {
+  position: relative;
+  pointer-events: none;
+}
+
+.greo-voice-caret-trigger {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: "Geist", -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.greo-voice-caret-trigger:hover,
+.greo-voice-caret-trigger.is-open {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.greo-voice-caret-icon {
+  color: rgba(255, 255, 255, 0.56);
+  flex-shrink: 0;
+  transition: transform 160ms ease, color 150ms ease;
+}
+
+.greo-voice-caret-trigger:hover .greo-voice-caret-icon,
+.greo-voice-caret-trigger.is-open .greo-voice-caret-icon {
+  color: #ffffff;
+}
+
+.greo-voice-caret-trigger.is-open .greo-voice-caret-icon {
+  transform: rotate(180deg);
+}
+
+.greo-pill-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.greo-pill-icon-btn:hover:not(:disabled),
+.greo-pill-icon-btn.is-open {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.greo-pill-icon-btn.is-listening {
+  background: rgba(249, 115, 22, 0.18);
+  color: var(--accentColor, #f97316);
+  animation: greo-min-pulse 1.2s ease-in-out infinite;
+}
+
+.greo-pill-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.greo-voice-popover {
+  box-sizing: border-box;
+  pointer-events: auto;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  min-width: 162px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(18, 20, 26, 0.92);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 15;
+}
+
+.greo-voice-popover * {
+  box-sizing: border-box;
+}
+
+.greo-popover-heading {
+  padding: 4px 10px 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.greo-popover-divider {
+  height: 1px;
+  margin: 4px 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Live Dictation Waveform Pill (Matches ChatGPT iOS Dictation Bar) ──── */
+.greo-floated-pill.greo-dictation-pill {
+  height: 50px;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px;
+  gap: 6px;
+}
+
+.greo-dict-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.greo-dict-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.greo-dict-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.greo-wave-track {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0 4px;
+  overflow: hidden;
+}
+
+.greo-wave-bar {
+  width: 2px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: height 55ms linear, opacity 80ms ease;
+}
+
+.greo-wave-status {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.greo-voice-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.84);
+  font-family: "Geist", -apple-system, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.greo-voice-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.greo-voice-option.is-selected {
+  background: color-mix(in srgb, var(--accentColor, #f97316) 15%, transparent);
+  color: #ffffff;
+}
+
+.greo-voice-option-main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.greo-voice-option-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.greo-voice-option-role {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.greo-voice-check {
+  color: var(--accentColor, #f97316);
+  flex-shrink: 0;
+}
+
+/* ── Light Mode Greo Card Overrides ──────────────────────────────────────── */
+[data-theme="light"] .gm-card.greo-chat-card {
+  background: rgba(250, 247, 243, 0.94) !important;
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  color: #16181d;
+  box-shadow:
+    0 24px 60px rgba(15, 16, 22, 0.14),
+    0 8px 22px rgba(15, 16, 22, 0.06) !important;
+}
+
+[data-theme="light"] .gm-card.greo-chat-card::after {
+  background:
+    radial-gradient(
+      82% 44% at 2% 1%,
+      color-mix(in srgb, var(--accentColor, #f97316) 80%, #ffffff) 0%,
+      color-mix(in srgb, var(--accentColor, #f97316) 52%, rgba(255, 255, 255, 0.28)) 26%,
+      color-mix(in srgb, var(--accentColor, #f97316) 20%, transparent) 60%,
+      transparent 100%
+    ),
+    radial-gradient(
+      96% 24% at 50% 100%,
+      color-mix(in srgb, var(--accentColor, #f97316) 28%, transparent) 0%,
+      color-mix(in srgb, var(--accentColor, #f97316) 10%, transparent) 58%,
+      transparent 100%
+    ),
+    rgba(11, 12, 16, 0.11);
+}
+
+[data-theme="light"] .greo-chat-card .gm-glow {
+  background: radial-gradient(
+    ellipse 58% 34% at 8% 0%,
+    color-mix(in srgb, var(--accentColor, #f97316) 11%, transparent) 0%,
+    color-mix(in srgb, var(--accentColor, #f97316) 3.5%, transparent) 48%,
+    transparent 76%
+  );
+}
+
+[data-theme="light"] .greo-chat-card .greo-mob-logo.greo-logo--dark {
+  display: none !important;
+}
+
+[data-theme="light"] .greo-chat-card .greo-mob-logo.greo-logo--light {
+  display: block !important;
+  filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.34)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08)) !important;
+}
+
+[data-theme="light"] .greo-chat-card .greo-minimal-header::before {
+  background: linear-gradient(
+    180deg,
+    rgba(250, 247, 243, 0.88) 0%,
+    rgba(250, 247, 243, 0.6) 64%,
+    rgba(250, 247, 243, 0) 100%
+  );
+}
+
+[data-theme="light"] .greo-chat-card .greo-min-title {
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .gm-close-btn {
+  background: rgba(11, 12, 16, 0.06) !important;
+  color: rgba(11, 12, 16, 0.72) !important;
+}
+
+[data-theme="light"] .greo-chat-card .gm-close-btn:hover {
+  background: rgba(11, 12, 16, 0.12) !important;
+  color: #0b0c10 !important;
+}
+
+[data-theme="light"] .greo-chat-card .greo-hairline-bar {
+  background: rgba(11, 12, 16, 0.09);
+}
+
+[data-theme="light"] .greo-chat-card .greo-hairline-meta {
+  color: rgba(11, 12, 16, 0.56);
+}
+
+[data-theme="light"] .greo-chat-card .greo-hairline-cancel,
+[data-theme="light"] .greo-chat-card .greo-minimal-link {
+  color: #ea580c;
+}
+
+[data-theme="light"] .greo-chat-card .greo-minimal-notice {
+  background: rgba(11, 12, 16, 0.045);
+  color: rgba(11, 12, 16, 0.76);
+}
+
+[data-theme="light"] .greo-chat-card .greo-empty-orb-wrap {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accentColor, #f97316) 9%, transparent) 0%,
+    transparent 68%
+  );
+}
+
+[data-theme="light"] .greo-chat-card .greo-empty-heading {
+  color: #0b0c10 !important;
+}
+
+[data-theme="light"] .greo-chat-card .greo-empty-caption {
+  color: rgba(11, 12, 16, 0.56) !important;
+}
+
+[data-theme="light"] .greo-chat-card .greo-prompt-row {
+  color: rgba(11, 12, 16, 0.78);
+  border-bottom-color: rgba(11, 12, 16, 0.08);
+}
+
+[data-theme="light"] .greo-chat-card .greo-prompt-row:hover,
+[data-theme="light"] .greo-chat-card .greo-prompt-row:focus-visible {
+  background: rgba(11, 12, 16, 0.045);
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-prompt-arrow {
+  color: rgba(11, 12, 16, 0.48);
+}
+
+[data-theme="light"] .greo-chat-card .greo-prompt-row:hover .greo-prompt-arrow,
+[data-theme="light"] .greo-chat-card .greo-prompt-row:focus-visible .greo-prompt-arrow {
+  color: var(--accentColor, #f97316);
+}
+
+[data-theme="light"] .greo-chat-card .greo-assistant-clean {
+  color: #16181d;
+}
+
+[data-theme="light"] .greo-chat-card .greo-assistant-clean.is-error {
+  color: #dc2626;
+}
+
+[data-theme="light"] .greo-chat-card .greo-orb-status-text {
+  color: rgba(11, 12, 16, 0.56);
+}
+
+[data-theme="light"] .greo-chat-card .greo-action-btn {
+  color: rgba(11, 12, 16, 0.52);
+}
+
+[data-theme="light"] .greo-chat-card .greo-action-btn:hover:not(:disabled) {
+  background: rgba(11, 12, 16, 0.06);
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-action-btn.is-copied {
+  color: rgba(11, 12, 16, 0.9);
+}
+
+[data-theme="light"] .greo-chat-card .greo-action-btn.is-active {
+  background: rgba(11, 12, 16, 0.08);
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-action-btn.is-active:hover:not(:disabled) {
+  background: rgba(11, 12, 16, 0.13);
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-speech-notice {
+  color: rgba(11, 12, 16, 0.5);
+}
+
+[data-theme="light"] .greo-chat-card .greo-md-p {
+  color: #16181d !important;
+}
+
+[data-theme="light"] .greo-chat-card .greo-md-h {
+  color: #0b0c10 !important;
+}
+
+[data-theme="light"] .greo-chat-card .greo-md-quote {
+  color: rgba(11, 12, 16, 0.74);
+}
+
+[data-theme="light"] .greo-chat-card .greo-md-hr {
+  border-top-color: rgba(11, 12, 16, 0.1);
+}
+
+[data-theme="light"] .greo-chat-card .greo-md-inline-code {
+  background: rgba(11, 12, 16, 0.07);
+  color: #c2410c;
+}
+
+[data-theme="light"] .greo-chat-card .greo-md-link {
+  color: #ea580c;
+}
+
+[data-theme="light"] .greo-chat-card .greo-md-table th,
+[data-theme="light"] .greo-chat-card .greo-md-table td {
+  border-color: rgba(11, 12, 16, 0.1);
+}
+
+[data-theme="light"] .greo-chat-card .greo-md-table th {
+  background: rgba(11, 12, 16, 0.045);
+}
+
+[data-theme="light"] .greo-chat-card .greo-code-block {
+  border-color: rgba(11, 12, 16, 0.1);
+  background: #f3efe9;
+}
+
+[data-theme="light"] .greo-chat-card .greo-code-header {
+  background: rgba(11, 12, 16, 0.04);
+  border-bottom-color: rgba(11, 12, 16, 0.08);
+  color: rgba(11, 12, 16, 0.58);
+}
+
+[data-theme="light"] .greo-chat-card .greo-code-copy {
+  color: rgba(11, 12, 16, 0.7);
+}
+
+[data-theme="light"] .greo-chat-card .greo-code-pre {
+  color: #111827;
+}
+
+[data-theme="light"] .greo-chat-card .greo-tok-keyword { color: #ea580c; }
+[data-theme="light"] .greo-chat-card .greo-tok-string { color: #15803d; }
+[data-theme="light"] .greo-chat-card .greo-tok-number { color: #1d4ed8; }
+[data-theme="light"] .greo-chat-card .greo-tok-comment { color: #6b7280; }
+
+[data-theme="light"] .greo-chat-card .greo-floated-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(250, 247, 243, 0) 0%,
+    rgba(250, 247, 243, 0.56) 60%,
+    rgba(250, 247, 243, 0.86) 100%
+  );
+}
+
+[data-theme="light"] .greo-chat-card .greo-floated-pill {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(11, 12, 16, 0.12);
+  box-shadow:
+    0 10px 28px rgba(15, 16, 22, 0.08),
+    0 2px 6px rgba(15, 16, 22, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="light"] .greo-chat-card .greo-floated-pill:focus-within {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(11, 12, 16, 0.24);
+}
+
+[data-theme="light"] .greo-chat-card .greo-composer-input {
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-composer-input::placeholder {
+  color: rgba(11, 12, 16, 0.42);
+}
+
+[data-theme="light"] .greo-chat-card .greo-send-btn {
+  background: #0b0c10;
+  color: #ffffff;
+}
+
+[data-theme="light"] .greo-chat-card .greo-send-btn.is-ready {
+  background: var(--accentColor, #f97316);
+  color: #ffffff;
+}
+
+[data-theme="light"] .greo-chat-card .greo-send-btn--stop {
+  background: #0b0c10;
+  color: #ffffff;
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-caret-trigger {
+  color: rgba(11, 12, 16, 0.64);
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-caret-trigger:hover,
+[data-theme="light"] .greo-chat-card .greo-voice-caret-trigger.is-open {
+  color: #0b0c10;
+  background: rgba(11, 12, 16, 0.06);
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-caret-icon {
+  color: rgba(11, 12, 16, 0.52);
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-caret-trigger:hover .greo-voice-caret-icon,
+[data-theme="light"] .greo-chat-card .greo-voice-caret-trigger.is-open .greo-voice-caret-icon {
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-pill-icon-btn {
+  color: rgba(11, 12, 16, 0.68);
+}
+
+[data-theme="light"] .greo-chat-card .greo-pill-icon-btn:hover:not(:disabled),
+[data-theme="light"] .greo-chat-card .greo-pill-icon-btn.is-open {
+  background: rgba(11, 12, 16, 0.08);
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-pill-icon-btn.is-listening {
+  background: rgba(249, 115, 22, 0.16);
+  color: #ea580c;
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-popover {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(11, 12, 16, 0.12);
+  box-shadow: 0 14px 36px rgba(15, 16, 22, 0.14);
+}
+
+[data-theme="light"] .greo-chat-card .greo-popover-heading {
+  color: rgba(11, 12, 16, 0.45);
+}
+
+[data-theme="light"] .greo-chat-card .greo-popover-divider {
+  background: rgba(11, 12, 16, 0.08);
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-option {
+  color: rgba(11, 12, 16, 0.85);
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-option:hover {
+  background: rgba(11, 12, 16, 0.06);
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-option.is-selected {
+  background: color-mix(in srgb, var(--accentColor, #f97316) 13%, transparent);
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-option-role {
+  color: rgba(11, 12, 16, 0.5);
+}
+
+[data-theme="light"] .greo-chat-card .greo-voice-check {
+  color: var(--accentColor, #f97316);
+}
+
+[data-theme="light"] .greo-chat-card .greo-dict-btn {
+  background: rgba(11, 12, 16, 0.08);
+  color: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-dict-btn:hover:not(:disabled) {
+  background: rgba(11, 12, 16, 0.15);
+}
+
+[data-theme="light"] .greo-chat-card .greo-wave-bar {
+  background: #0b0c10;
+}
+
+[data-theme="light"] .greo-chat-card .greo-wave-status {
+  color: rgba(11, 12, 16, 0.78);
+}
+
+/* ── Mobile & Safari Responsive Overrides ────────────────────────────────── */
+@media (max-width: 834px), (max-width: 1024px) and (orientation: portrait), (max-height: 500px) {
+  .gm-overlay.greo-chat-overlay {
+    overflow: hidden !important;
+    transition: background-color 0s linear 0s;
+  }
+
+  .gm-overlay.greo-chat-overlay.gm-overlay--open {
+    background: #000000 !important;
+    transition: background-color 0s linear 700ms;
+  }
+
+  [data-theme="light"] .gm-overlay.greo-chat-overlay.gm-overlay--open {
+    background: #faf7f3 !important;
+    transition: background-color 0s linear 700ms;
+  }
+
+  .gm-card.greo-chat-card {
+    top: var(--greo-vtop, 0px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: var(--greo-vh, 100dvh) !important;
+    max-height: var(--greo-vh, 100dvh) !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: 0 0 0 2px #000000 !important;
+  }
+
+  [data-theme="light"] .gm-card.greo-chat-card {
+    top: var(--greo-vtop, 0px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: var(--greo-vh, 100dvh) !important;
+    max-height: var(--greo-vh, 100dvh) !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: #faf7f3 !important;
+    box-shadow: 0 0 0 2px #faf7f3 !important;
+  }
+
+  .gm-overlay--open .gm-card.greo-chat-card,
+  [data-theme="light"] .gm-overlay--open .gm-card.greo-chat-card {
+    clip-path: inset(-2px) !important;
+    -webkit-clip-path: inset(-2px) !important;
+  }
+
+  .gm-card.greo-chat-card::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .greo-minimal-header {
+    padding: max(12px, env(safe-area-inset-top, 12px)) 16px 18px 12px;
+  }
+
+  .greo-hairline-progress {
+    top: calc(66px + env(safe-area-inset-top, 0px));
+  }
+
+  .greo-thread {
+    padding: calc(72px + env(safe-area-inset-top, 0px)) 16px calc(112px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .greo-floated-dock {
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .greo-floated-pill {
+    min-height: 50px;
+    height: auto;
+    padding: 6px 6px 6px 18px;
+    border-radius: 25px;
+    gap: 3px;
+    background: rgba(24, 26, 34, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .greo-floated-pill.is-multiline {
+    padding: 12px 6px 6px 16px;
+    border-radius: 22px;
+    gap: 6px;
+  }
+
+  .greo-floated-pill.greo-dictation-pill {
+    height: 50px;
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .greo-composer-input {
+    min-height: 36px;
+    max-height: 112px;
+    padding: 7px 4px 7px 0;
+    line-height: 22px;
+  }
+
+  .greo-floated-pill.is-multiline .greo-composer-input {
+    min-height: 26px;
+    padding: 2px 10px 2px 0;
+  }
+
+  .greo-pill-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .greo-dict-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .greo-send-btn {
+    width: 36px;
+    height: 36px;
+    margin-left: 0;
+  }
+
+  .greo-action-btn {
+    min-width: 34px;
+    min-height: 34px;
+  }
+}

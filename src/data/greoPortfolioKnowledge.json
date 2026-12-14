@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0.0",
+  "owner": {
+    "name": "Ashish Dabhi",
+    "role": "AI/ML Engineer & Full-Stack Developer",
+    "experience_years": "2+ years",
+    "summary": "AI/ML and full-stack engineer with 2+ years of hands-on experience turning applied research into live production products — including RAG conversational assistants, voice AI agents, edge computer vision on NVIDIA Jetson, and scalable FastAPI/React applications.",
+    "location": "Ahmedabad, Gujarat, India",
+    "work_mode": "Remote (100% remote-capable across time zones) & Ahmedabad, India",
+    "availability": "Open to freelance and full-time opportunities",
+    "website": "https://www.ashishdabhi.in",
+    "github": "https://github.com/ashishdabhi019",
+    "linkedin": "https://www.linkedin.com/in/ashish-dabhi-6549b8289/",
+    "twitter": "https://x.com/AshishDabh41722",
+    "instagram": "https://www.instagram.com/whyuashish",
+    "email": "ashishdabhi2003@gmail.com",
+    "phone_website": "+91 93282 32215",
+    "resume_url": "https://www.ashishdabhi.in/Ashish_Dabhi_Resume.pdf"
+  },
+  "metrics": {
+    "projects_delivered": "12+",
+    "core_technologies": "25+",
+    "years_experience": "2+",
+    "peak_cv_precision": "98.4% (Bottle Detection)",
+    "spam_model_accuracy": "95% (MailGuard AI)",
+    "codelens_sql_fp_reduction": "Reduced SQL false positives from 10 to 0"
+  },
+  "education": [
+    {
+      "id": "edu-bachelor",
+      "institution": "L.J. Institute of Engineering and Technology College",
+      "location": "Ahmedabad, Gujarat, India",
+      "degree": "Bachelor of Engineering in Computer Science and Design",
+      "period": "2021 - 2025",
+      "details": "Undergraduate degree in Computer Science and Design focused on software engineering, machine learning, and intelligent system design."
+    },
+    {
+      "id": "edu-highschool",
+      "institution": "Shree R.A. Patel Boy's Highschool",
+      "location": "Surendranagar, Gujarat, India",
+      "degree": "12th Grade (Higher Secondary)",
+      "period": "2020 - 2021",
+      "score": "74.61%"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-drytis",
+      "company": "Drytis.ai",
+      "role": "AI Engineer",
+      "location": "Remote",
+      "period": "Jan 2026 - Present",
+      "highlights": [
+        "Designing, building, and optimizing production-grade AI/ML pipelines and model integrations.",
+        "Developing voice-based AI chatbots and conversational agents integrating speech, NLP, and LLM pipelines for real-time interaction.",
+        "Building intelligent AI agents, RAG pipelines, and workflow automations to streamline business processes.",
+        "Collaborating with cross-functional teams on code quality, testing, and performance optimization."
+      ]
+    },
+    {
+      "id": "exp-stackyzer",
+      "company": "Stackyzer Technologies",
+      "role": "Software Developer - Python & AI/ML",
+      "location": "Ahmedabad, Gujarat, India",
+      "period": "Nov 2024 - Nov 2025",
+      "highlights": [
+        "1+ year hands-on Python and AI/ML product development, deployment, and optimization.",
+        "Worked on the company's live AI product FirststepAI (model training, image annotation, unit testing, and simulation).",
+        "Built and maintained the FirststepAI Server Crate Tracker Website (full-stack frontend + backend, real-time telemetry, and system monitoring).",
+        "Built Lumina AI — an offline RAG conversational assistant integrated into the Crate Tracker application.",
+        "Deployed AI inference models directly on NVIDIA Jetson edge hardware for real-time on-device inference.",
+        "Built Testio — an internal AI exam and interview evaluation platform supporting PDF upload."
+      ]
+    }
+  ],
+  "skills": {
+    "languages": ["Python", "TypeScript", "JavaScript", "C", "SQL", "HTML/CSS"],
+    "frontend": ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+    "backend_and_apis": ["FastAPI", "Django", "Flask", "Node.js", "REST APIs", "Pydantic"],
+    "ai_and_ml": [
+      "PyTorch",
+      "TensorFlow",
+      "scikit-learn",
+      "Transformers",
+      "LangChain",
+      "LangGraph",
+      "OpenAI SDK",
+      "Claude API",
+      "Gemini",
+      "Ollama",
+      "Hugging Face",
+      "FAISS",
+      "ChromaDB",
+      "RAG",
+      "LoRA"
+    ],
+    "llms": ["Qwen 3", "Gemma 3", "Phi-2", "GPT-4o", "Claude 3"],
+    "voice_and_vision": ["YOLOv8", "OpenCV", "LiveKit", "Whisper", "Faster-Whisper", "Piper TTS"],
+    "automation_and_devops": ["n8n", "Zapier", "Docker", "Linux", "NVIDIA Jetson", "MQTT / IoT", "Git", "GitHub", "Vercel"],
+    "databases": ["PostgreSQL", "MongoDB", "SQLite"]
+  },
+  "projects": [
+    {
+      "id": "lumina-ai",
+      "title": "Lumina AI",
+      "year": "2025",
+      "category": "AI & RAG",
+      "company_context": "Stackyzer Technologies (FirststepAI Crate Tracker)",
+      "tech": ["Python", "FastAPI", "Ollama", "Gemma 3.5B", "React", "FAISS", "SQLite", "NVIDIA Jetson", "LoRA"],
+      "metric": "Live Plant AI Chat (100% offline edge RAG)",
+      "summary": "Offline RAG chatbot embedded inside Stackyzer Technologies' live conveyor-belt management / FirststepAI Crate Tracker web app.",
+      "details": "Helps managers, line operators, and plant workers query SOP policies, belt speed and load thresholds, and machine parameters from internal documents using FAISS vector retrieval and LoRA fine-tuned Gemma 3.5B deployed on NVIDIA Jetson.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "codelens-ai",
+      "title": "CodeLens AI",
+      "year": "2026",
+      "category": "AI Code Review",
+      "tech": ["Python", "LLMs", "AST / Rules", "Git Diff", "React"],
+      "metric": "SQL false positives reduced from 10 to 0",
+      "summary": "Hybrid AI and deterministic rule-based code review tool inspecting Git unified diffs for bugs, security vulnerabilities (SQLi/RCE), calculation errors, and boundary test gaps.",
+      "details": "Ashish contributed to the Python review pipeline by improving detection and static validation logic, cutting SQL-related false positives from 10 to 0 in benchmark testing.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "luma",
+      "title": "Luma AI",
+      "year": "2026",
+      "category": "Voice & Agents",
+      "tech": ["LiveKit", "Whisper", "Piper TTS", "FastAPI", "LangGraph", "LangChain", "Ollama", "Qwen 3", "ChromaDB", "WhatsApp API", "React"],
+      "metric": "24/7 Voice + WhatsApp Growth Agent",
+      "summary": "Human-like omnichannel AI voice and chat customer support agent with real-time call demos, RAG knowledge retrieval, tool calling, and WhatsApp/social DM automation.",
+      "details": "Built with LiveKit, Whisper STT, Piper TTS, LangGraph, and Qwen 3/Ollama. Supports multilingual context-aware dialogue, seamless chat-to-voice escalation, streaming responses, and automated order tracking, refunds, and ticket creation.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "greo-voice-assistant",
+      "title": "Greo AI",
+      "year": "2026",
+      "category": "Voice & Agents",
+      "tech": ["FastAPI", "Ollama", "Qwen 3", "LiveKit", "Piper TTS", "ChromaDB", "SQLite", "React", "TypeScript", "MQTT / IoT"],
+      "metric": "Offline Personal & Smart Home AI",
+      "summary": "Offline-first personal AI conversational assistant and smart home automation hub handling Q&A, coding, scheduling, meetings, lighting, curtains, windows, climate control, and voice persona tuning.",
+      "details": "Supports multi-LLM conversation, wake-word voice interaction, real-time web search integration, ChromaDB/SQLite persistent memory, MQTT/IoT residential automation, and a companion app to tune voice persona, mode, and pitch. On ashishdabhi.in, Greo acts as Ashish's AI portfolio assistant.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "bottle-detection",
+      "title": "Bottle Detection",
+      "year": "2025",
+      "category": "Computer Vision",
+      "tech": ["Python", "OpenCV", "YOLOv8"],
+      "metric": "98.4% precision (<25ms latency)",
+      "summary": "Real-time industrial conveyor inspection and automated rejection pipeline for bottle defect detection, alignment, and throughput counting.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "fire-smoke-detection",
+      "title": "Fire & Smoke Detection",
+      "year": "2025",
+      "category": "Computer Vision",
+      "tech": ["Python", "YOLOv8", "OpenCV", "Deep Learning"],
+      "metric": "Real-Time Edge Surveillance",
+      "summary": "Multi-camera industrial hazard surveillance detecting early smoke plumes and flames with low false-positive day/night filtering and webhook alerts.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "intellidoc-engine",
+      "title": "IntelliDoc Engine",
+      "year": "2025",
+      "category": "AI & RAG",
+      "tech": ["FastAPI", "Claude API", "Python", "Pydantic"],
+      "metric": "Schema-Validated PDF Parser",
+      "summary": "Enterprise AI document reader turning uploaded invoices, contracts, and scanned PDFs into Pydantic-validated structured records with confidence scoring.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "buzzflow",
+      "title": "BuzzFlow",
+      "year": "2025",
+      "category": "Automation",
+      "tech": ["n8n", "LLMs", "OpenAI", "X API", "YouTube API", "News API"],
+      "metric": "Automated Weekly Intelligence",
+      "summary": "Automated n8n + LLM trend-intelligence pipeline aggregating X, YouTube, Reddit, and News feeds into deduplicated structured weekly reports.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "firststepai-crate-tracker",
+      "title": "FirststepAI Crate Tracker",
+      "year": "2025",
+      "category": "Full-Stack & ML",
+      "tech": ["React", "Python", "NVIDIA Jetson", "REST APIs"],
+      "metric": "Production Live at Stackyzer",
+      "summary": "Production full-stack crate tracking and server health telemetry web platform integrated with NVIDIA Jetson edge computer vision inference.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "testio-exam-system",
+      "title": "Testio",
+      "year": "2025",
+      "category": "Full-Stack & ML",
+      "tech": ["Python", "FastAPI", "React", "AI LLMs", "SQLite"],
+      "metric": "AI Exam & Interview Platform",
+      "summary": "Online assessment and candidate interview system supporting AI prompt-generated papers, PDF-to-exam upload, subject marks dashboards, and improvement analytics.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "mailguard-ai",
+      "title": "MailGuard AI",
+      "year": "2024",
+      "category": "NLP & Full-Stack ML",
+      "tech": ["Python", "scikit-learn", "NLP", "TF-IDF", "FastAPI"],
+      "metric": "95% classification accuracy",
+      "summary": "Real-time email spam and phishing classifier using scikit-learn TF-IDF vectorization, sender/header inspection, and urgent-phrase confidence scoring.",
+      "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "ai-chatbot",
+      "title": "AI Chatbot",
+      "year": "2025",
+      "category": "AI & RAG",
+      "tech": ["React", "Python", "Flask", "Ollama", "REST API"],
+      "metric": "Local LLM Workspace",
+      "summary": "Privacy-first full-stack conversational workspace running local Ollama LLMs with streamed tokens and session memory.",
+      "github": "https://github.com/ashishdabhi019"
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-services",
+      "question": "What kind of projects does Ashish work on?",
+      "answer": "Full-stack web applications, AI/ML pipelines, RAG systems, voice AI agents, computer vision solutions, and SaaS platforms using Python, FastAPI, React, Next.js, TypeScript, LangChain, and modern open-weight or cloud LLMs."
+    },
+    {
+      "id": "faq-remote",
+      "question": "Does Ashish work remotely?",
+      "answer": "Yes — 100% remote across time zones using async tools like Slack, Notion, Loom, and GitHub, alongside availability in Gujarat, India."
+    },
+    {
+      "id": "faq-contact",
+      "question": "How can a recruiter or client contact Ashish?",
+      "answer": "Email ashishdabhi2003@gmail.com, call +91 93282 32215, use the Book an Appointment form on ashishdabhi.in, or connect via LinkedIn (linkedin.com/in/ashish-dabhi-6549b8289/) and GitHub (github.com/ashishdabhi019)."
+    }
+  ]
+}

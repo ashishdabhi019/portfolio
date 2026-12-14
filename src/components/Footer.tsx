@@ -8,6 +8,7 @@ import SecretModal from "./SecretModal";
 import PhotoGallery from "./PhotoGallery";
 import { useScrollLineReveal } from "./utils/useScrollReveal";
 import { EDITORIAL_EASE, VIEWPORT_REVEAL } from "./utils/motionPresets";
+import { scrollToSection } from "../utils/sectionNavigation";
 
 /* ── Split string into individual letter <span>s for per-letter hover ── */
 const SplitText = ({
@@ -65,19 +66,7 @@ const Footer = () => {
       return;
     }
 
-    const lenis = (window as any).__lenisInstance || (window as any).lenis;
-    if (lenis && typeof lenis.scrollTo === "function") {
-      lenis.scrollTo("#contact-form", {
-        offset: 0,
-        immediate: false,
-      });
-      return;
-    }
-
-    const target = document.getElementById("contact-form");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    scrollToSection("#contact-form", { duration: 1.05 });
   };
 
   return (

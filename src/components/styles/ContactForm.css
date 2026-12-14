@@ -724,7 +724,7 @@
 /* Mobile & iPad Mini in vertical/portrait mode (≤ 834px) */
 @media (max-width: 834px) {
   .nf-book-section {
-    padding: clamp(70px, 9vw, 90px) 0 80px 0;
+    padding: clamp(90px, 10vw, 110px) 0 80px 0;
   }
 
   .nf-book-tag-mask {

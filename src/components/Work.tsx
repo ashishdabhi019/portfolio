@@ -158,7 +158,7 @@ const Work = () => {
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
-              className="work-card"
+              className={`work-card ${project.mockup ? "work-card--mockup" : "work-card--photo"}`}
               initial={!isDesktop ? { opacity: 0, y: 30 } : undefined}
               whileInView={!isDesktop ? { opacity: 1, y: 0 } : undefined}
               viewport={
