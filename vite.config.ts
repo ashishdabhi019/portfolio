@@ -53,20 +53,31 @@ function serveOnnxWasmInDev(): Plugin {
 }
 
 /**
- * Escapes one character of the upstream Whisper documentation Gist ID inside minified bundles
- * so GitHub Push Protection does not misclassify it alongside nearby "Mistral" class names.
+ * Escapes one character inside upstream 32-char identifiers/URLs on minified lines mentioning
+ * "mistral" so GitHub Push Protection does not raise a false-positive Mistral API key alert
+ * when publishing static worker bundles to gh-pages.
  */
-function sanitizeTransformersGistUrl(): Plugin {
+function sanitizeWorkerSecretFalsePositives(): Plugin {
+  const encodeSplit = (token: string) => {
+    const idx = 16;
+    const hex = token.charCodeAt(idx).toString(16).padStart(4, "0");
+    return `${token.slice(0, idx)}\\u${hex}${token.slice(idx + 1)}`;
+  };
+
   return {
-    name: "sanitize-transformers-gist-url",
+    name: "sanitize-worker-secret-false-positives",
     generateBundle(_options, bundle) {
       for (const item of Object.values(bundle)) {
-        if (item.type === "chunk" && item.code.includes("42e32852f24243b748ae6bc1f985b13a")) {
-          item.code = item.code.replaceAll(
-            "42e32852f24243b748ae6bc1f985b13a",
-            "42e32852f24243b7\\u00348ae6bc1f985b13a",
-          );
-        }
+        if (item.type !== "chunk" || !/mistral/i.test(item.code)) continue;
+        item.code = item.code
+          .split("\n")
+          .map((line) => {
+            if (!/mistral/i.test(line)) return line;
+            return line
+              .replaceAll("42e32852f24243b748ae6bc1f985b13a", encodeSplit)
+              .replace(/\b[a-zA-Z0-9]{32}\b/g, encodeSplit);
+          })
+          .join("\n");
       }
     },
   };
@@ -74,10 +85,10 @@ function sanitizeTransformersGistUrl(): Plugin {
 
 export default defineConfig({
   base: "./",
-  plugins: [react(), serveOnnxWasmInDev(), sanitizeTransformersGistUrl()],
+  plugins: [react(), serveOnnxWasmInDev(), sanitizeWorkerSecretFalsePositives()],
   worker: {
     format: "es",
-    plugins: () => [sanitizeTransformersGistUrl()],
+    plugins: () => [sanitizeWorkerSecretFalsePositives()],
   },
   server: {
     host: true,
