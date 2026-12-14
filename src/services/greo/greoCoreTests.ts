@@ -24,6 +24,7 @@ import { evaluateCompatibleModels, inspectDeviceCapabilities } from "./deviceCap
 
 // 1. Central persona rules check
 assert.match(GREO_SYSTEM_PROMPT, /ashishdabhi\.in/);
+assert.match(GREO_SYSTEM_PROMPT, /Ashish Dabhi created, built, and owns Greo/);
 assert.match(GREO_SYSTEM_PROMPT, /Never invent/i);
 
 // 2. Qwen3 <think> stripping (complete and unclosed streaming blocks)
@@ -35,7 +36,35 @@ assert.equal(detectUserLanguage("How does Lumina AI work?"), "en");
 assert.equal(shouldInjectPortfolioContext("Tell me about CodeLens AI"), true);
 assert.equal(shouldInjectPortfolioContext("What is his academic background?"), true);
 assert.equal(shouldInjectPortfolioContext("I want to know about Asis Davi's projects"), true);
+assert.equal(shouldInjectPortfolioContext("who make you"), true);
+assert.equal(shouldInjectPortfolioContext("Who built you?"), true);
 assert.equal(shouldInjectPortfolioContext("Explain binary search trees"), false);
+
+const creatorDocs = retrievePortfolioSnippets("who make you", 3);
+assert.equal(creatorDocs[0].id, "greo-creator-identity");
+assert.ok(creatorDocs[0].text.includes("Ashish Dabhi"));
+
+const creatorTurn = buildBoundedModelMessages({
+  history: [],
+  newUserPrompt: "who make you",
+  maxContextTokens: 1536,
+});
+assert.equal(creatorTurn.isPortfolioGrounded, true);
+assert.ok(creatorTurn.messages[0].content.includes("Ashish Dabhi"));
+assert.ok(formatOfflinePortfolioAnswer("who make you").includes("Ashish Dabhi"));
+
+const creatorProjectsTurn = buildBoundedModelMessages({
+  history: [{ id: "u0", role: "user", content: "who make you", createdAt: 1, status: "complete" }],
+  newUserPrompt: "what projects did he build?",
+  maxContextTokens: 2048,
+});
+assert.equal(creatorProjectsTurn.isPortfolioGrounded, true);
+assert.ok(creatorProjectsTurn.messages[0].content.includes("Lumina AI"));
+assert.ok(
+  creatorTurn.messages[0].content.length < 2800 &&
+    creatorTurn.messages[0].content.length < creatorProjectsTurn.messages[0].content.length,
+  "Focused creator query must stay compact relative to full portfolio facts",
+);
 
 const codelens = retrievePortfolioSnippets("What did Ashish do on CodeLens AI?", 3);
 assert.ok(codelens.some((d) => d.text.includes("10 to 0")));
@@ -113,14 +142,19 @@ assert.equal(bounded.messages[bounded.messages.length - 1].content, "Can you exp
 const mdSample = "## Heading\nUse **RAG** with [Ashish](https://ashishdabhi.in).\n```ts\nconst x = 1;\n```";
 assert.equal(markdownToReadableText(mdSample, false), "Heading\nUse RAG with Ashish.\nconst x = 1;");
 const speechOut = markdownToReadableText(mdSample, true);
-assert.ok(speechOut.includes("Heading, Use Rag with Ashish."), "Should merge heading smoothly with comma and normalize RAG -> Rag");
+assert.ok(speechOut.includes("Heading, Use Rag with Aashish."), "Should merge heading smoothly with comma and normalize RAG -> Rag and Ashish -> Aashish");
 assert.ok(!speechOut.includes(":"), "Should eliminate heavy colon stops in speech output");
 assert.ok(speechOut.includes("Code example omitted."));
+
+const nameSpeech = markdownToReadableText("Ashish Dabhi at ashishdabhi.in (આશિષ ડાભી)", true);
+assert.ok(nameSpeech.includes("Aashish Daabee at Aashish Daabee.in"));
+assert.ok((nameSpeech.match(/Aashish Daabee/g) || []).length === 3);
 
 const projectSpeech = markdownToReadableText(
   "Ashish Dabhi's education includes:\n\n1. Luma AI (2026): A voice and chat agent (98.4% accuracy, 2021 - 2025).\n2. Tracking : Live crate status monitor.",
   true,
 );
+assert.ok(projectSpeech.startsWith("Aashish Daabee's education includes,"), "Should keep possessive cleanly on phonetic Dabhi respelling");
 assert.ok(!projectSpeech.includes(":"), "Heading and project titles must not retain colons that cause pauses");
 assert.ok(projectSpeech.includes("includes, 1, Luma AI, 2026, A voice and chat agent"));
 assert.ok(projectSpeech.includes("2, Tracking, Live crate status monitor."));
@@ -133,7 +167,7 @@ assert.equal(GREO_VOICE_OPTIONS.filter((v) => v.role === "Woman").length, 1);
 assert.equal(GREO_VOICE_OPTIONS.filter((v) => v.role === "Man").length, 1);
 assert.deepEqual(
   GREO_VOICE_OPTIONS.map((v) => v.id),
-  ["af_heart", "am_michael"],
+  ["af_heart", "am_fenrir"],
 );
 
 // 5b. Whisper English-only model selection & phonetic proper-noun correction

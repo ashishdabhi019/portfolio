@@ -1,12 +1,12 @@
 /**
  * Free on-device English voice synthesis service for Greo powered by Kokoro-82M (ONNX).
- * Supports 2 Kokoro voices (Heart female & Michael male),
+ * Supports 2 Kokoro voices (Heart female & Fenrir male),
  * instant sample previews, lazy on-demand worker loading, sentence-level streaming TTS
  * during LLM generation, natural punctuation/abbreviation expansion, and gapless playback.
  */
 
 export type SpeechStatus = "idle" | "loading" | "speaking" | "error";
-export type GreoVoiceId = "af_heart" | "am_michael";
+export type GreoVoiceId = "af_heart" | "am_fenrir";
 
 export interface GreoVoiceOption {
   id: GreoVoiceId;
@@ -17,7 +17,7 @@ export interface GreoVoiceOption {
 
 export const GREO_VOICE_OPTIONS: readonly GreoVoiceOption[] = [
   { id: "af_heart", name: "Heart", role: "Woman", tone: "Warm" },
-  { id: "am_michael", name: "Michael", role: "Man", tone: "Balanced" },
+  { id: "am_fenrir", name: "Fenrir", role: "Man", tone: "Crisp" },
 ];
 
 export interface SpeechSnapshot {
@@ -42,12 +42,12 @@ type WorkerOutbound =
   | { type: "done"; requestId: number }
   | { type: "error"; requestId: number; message: string };
 
-const VOICE_STORAGE_KEY = "greo_voice_id_v1";
+const VOICE_STORAGE_KEY = "greo_voice_id_v4";
 
 function loadSavedVoiceId(): GreoVoiceId {
   try {
     const raw = localStorage.getItem(VOICE_STORAGE_KEY);
-    if (raw === "af_heart" || raw === "am_michael") {
+    if (raw === "af_heart" || raw === "am_fenrir") {
       return raw;
     }
   } catch {
@@ -131,6 +131,10 @@ export function markdownToReadableText(markdown: string, forSpeech = false): str
       .replace(/\*([^*]+)\*/g, "$1")
       .replace(/__([^_]+)__/g, "$1")
       .replace(/_([^_]+)_/g, "$1")
+      // Phonetic respelling so English Kokoro pronounces આશિષ ડાભી naturally ("AA-shish DAA-bee")
+      .replace(/ashishdabhi/gi, "Aashish Daabee")
+      .replace(/(?<![A-Za-z])ashish(?![A-Za-z])|આશિષ/gi, "Aashish")
+      .replace(/(?<![A-Za-z])dabhi(?![A-Za-z])|ડાભી/gi, "Daabee")
       .replace(/\|/g, " ")
       .split(/\n+/)
       .map((line) => line.trim())

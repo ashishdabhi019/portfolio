@@ -25,6 +25,26 @@ function buildLocalDocs(): LocalKnowledgeDoc[] {
   const { owner, metrics, education, experience, skills, projects, faq } = portfolioJson;
 
   docs.push({
+    id: "greo-creator-identity",
+    section: "greo",
+    title: "Greo — Creator & Identity",
+    text: `Greo was created and built by ${owner.name} (${owner.role}, based in ${owner.location}) as his personal AI assistant on ${owner.website}. Greo was NOT developed by Hugging Face, Alibaba, Qwen, or OpenAI. Contact: ${owner.email}.`,
+    keywords: [
+      "greo",
+      "who made you",
+      "who make you",
+      "who built you",
+      "who created you",
+      "who developed you",
+      "who are you",
+      "creator",
+      "maker",
+      "developer",
+      "owner",
+    ],
+  });
+
+  docs.push({
     id: "owner-profile",
     section: "profile",
     title: "Ashish Dabhi — Profile",
@@ -127,6 +147,9 @@ const LOCAL_DOCS = buildLocalDocs();
 const PORTFOLIO_CUE_PATTERN =
   /\b(ashish|asish|asis|aashish|ashis|dabhi|davi|dabi|dhavi|portfolio|lumina|codelens|luma|greo|drytis|stackyzer|firststep|firststepai|crate|testio|mailguard|buzzflow|intellidoc|bottle|smoke|jetson|resume|contact|email|phone|linkedin|github|hire|freelance|remote|experience|work|worked|project|projects|education|eduycation|educational|academic|study|studied|studies|college|university|school|degree|bachelor|master|postgraduate|graduate|graduated|iit|skills|tech|stack|career|background|bio|ahmedabad|gujarat|he|his|him)\b/iu;
 
+const SELF_ORIGIN_CUE_PATTERN =
+  /\b(?:who\s+(?:are|is|made|make|makes|built|build|builds|created|create|creates|developed|develop|develops|designed|design|trains?|trained|owns?)\s+(?:you|u|this|greo|the\s+(?:ai|assistant|bot|chatbot))|what\s+(?:are\s+(?:you|u)|is\s+your\s+name)|(?:made|built|created|developed|designed)\s+(?:by|for)\s+(?:whom|who|hugging\s*face|huggingface|alibaba|qwen|openai)|your\s+(?:creator|maker|developer|author|owner|origin|name)|whose\s+(?:ai|assistant|bot|chatbot|model)|who\s+(?:is\s+)?greo)\b/iu;
+
 /** Compact always-accurate core bio + education + roles (~300 tokens) to prevent 0.5B-1.7B hallucinations */
 export function buildVerifiedCoreFactsBlock(): string {
   const { owner, metrics, education, experience, skills, projects } = portfolioJson;
@@ -144,6 +167,7 @@ export function buildVerifiedCoreFactsBlock(): string {
   const projNames = projects.map((p) => `${p.title} (${p.year})`).join(", ");
 
   return [
+    `Greo Identity: Greo was created and built by ${owner.name} for ${owner.website} (NOT Hugging Face, Alibaba, Qwen, or OpenAI).`,
     `Identity: ${owner.name}, ${owner.role} based in ${owner.location}. Experience: ${owner.experience_years} (${metrics.projects_delivered} projects, ${metrics.core_technologies} technologies). ${owner.availability}.`,
     `Education (EXACT — NO IIT/NIT/postgraduate degree): ${eduLines}.`,
     `Work Experience: ${expLines}.`,
@@ -160,7 +184,22 @@ export function detectUserLanguage(text = ""): "en" {
 }
 
 export function shouldInjectPortfolioContext(query: string): boolean {
-  return PORTFOLIO_CUE_PATTERN.test(query);
+  return PORTFOLIO_CUE_PATTERN.test(query) || SELF_ORIGIN_CUE_PATTERN.test(query);
+}
+
+const SPECIFIC_PORTFOLIO_TOPIC_PATTERN =
+  /\b(project|projects|education|academic|college|degree|study|studied|school|experience|career|work|worked|job|company|drytis|stackyzer|lumina|luma|codelens|firststep|testio|mailguard|skills|stack|tech|contact|email|phone|linkedin|github|resume|hire|freelance|remote|metrics|accuracy|what else)\b/iu;
+
+export function isFocusedCreatorQuery(query: string): boolean {
+  return SELF_ORIGIN_CUE_PATTERN.test(query) && !SPECIFIC_PORTFOLIO_TOPIC_PATTERN.test(query);
+}
+
+export function buildCreatorIdentityFactsBlock(): string {
+  const { owner } = portfolioJson;
+  return [
+    `Greo Creator: Ashish Dabhi (${owner.role} in ${owner.location}) created, built, and owns Greo as his personal AI assistant on ${owner.website}.`,
+    `Strict Origin Fact: Ashish Dabhi made Greo. Do NOT say Hugging Face, Alibaba, Qwen, or OpenAI created or developed Greo.`,
+  ].join("\n");
 }
 
 export function retrievePortfolioSnippets(query: string, topK = 3): LocalKnowledgeDoc[] {
@@ -180,6 +219,12 @@ export function retrievePortfolioSnippets(query: string, topK = 3): LocalKnowled
     }
     for (const kw of doc.keywords) {
       if (kw.length >= 3 && qLower.includes(kw)) score += 3.0;
+    }
+    if (
+      doc.section === "greo" &&
+      (SELF_ORIGIN_CUE_PATTERN.test(qLower) || qLower.includes("greo"))
+    ) {
+      score += 9.0;
     }
     if (
       doc.section === "education" &&
@@ -211,6 +256,10 @@ export function formatOfflinePortfolioAnswer(query: string): string {
   // Friendly minimal greeting when device lacks full WebGPU model capacity
   if (/^(hi|hey|hello|good morning|good afternoon|good evening)[!.?]*$/.test(trimmed)) {
     return `Hey. Ask me about ${owner.name}'s projects, experience, tech stack, or how to get in touch.`;
+  }
+
+  if (SELF_ORIGIN_CUE_PATTERN.test(query)) {
+    return `I'm **Greo**, created and built by **${owner.name}** as his personal AI assistant on ${owner.website}.`;
   }
 
   // Honest, friendly note if an unsupported browser asks a general non-portfolio question

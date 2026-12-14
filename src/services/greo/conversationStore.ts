@@ -6,7 +6,9 @@
 import type { GreoChatMessage, GreoConversation } from "./greoTypes";
 import { GREO_SYSTEM_PROMPT, LANGUAGE_GUIDANCE_SNIPPET } from "./greoPersona";
 import {
+  buildCreatorIdentityFactsBlock,
   buildVerifiedCoreFactsBlock,
+  isFocusedCreatorQuery,
   retrievePortfolioSnippets,
   shouldInjectPortfolioContext,
 } from "./portfolioContext";
@@ -153,17 +155,21 @@ export function buildBoundedModelMessages(params: {
     shouldInjectPortfolioContext(newUserPrompt) || priorDiscussedPortfolio;
 
   if (isPortfolioGrounded) {
-    // Score snippet retrieval solely on the latest user messages (never diluted by long assistant replies)
-    const userCue = [
-      newUserPrompt,
-      ...history
-        .filter((m) => m.role === "user")
-        .slice(-1)
-        .map((m) => m.content),
-    ].join(" ");
-    const snippets = retrievePortfolioSnippets(userCue, maxContextTokens > 2048 ? 4 : 3);
-    const detailsText = snippets.map((s) => `[${s.title}]: ${s.text}`).join("\n");
-    systemContent += `\n\n<verified_portfolio_facts>\n${buildVerifiedCoreFactsBlock()}\n\nDetailed Matches:\n${detailsText}\n</verified_portfolio_facts>`;
+    if (isFocusedCreatorQuery(newUserPrompt)) {
+      systemContent += `\n\n<verified_portfolio_facts>\n${buildCreatorIdentityFactsBlock()}\n</verified_portfolio_facts>`;
+    } else {
+      // Score snippet retrieval solely on the latest user messages (never diluted by long assistant replies)
+      const userCue = [
+        newUserPrompt,
+        ...history
+          .filter((m) => m.role === "user")
+          .slice(-1)
+          .map((m) => m.content),
+      ].join(" ");
+      const snippets = retrievePortfolioSnippets(userCue, maxContextTokens > 2048 ? 4 : 3);
+      const detailsText = snippets.map((s) => `[${s.title}]: ${s.text}`).join("\n");
+      systemContent += `\n\n<verified_portfolio_facts>\n${buildVerifiedCoreFactsBlock()}\n\nDetailed Matches:\n${detailsText}\n</verified_portfolio_facts>`;
+    }
   }
 
   // Reserve ~360 tokens for assistant output + safety margin

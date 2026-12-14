@@ -952,20 +952,9 @@
   color: #ffffff;
 }
 
-.greo-voice-option-main {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
 .greo-voice-option-name {
   font-size: 13px;
   font-weight: 600;
-}
-
-.greo-voice-option-role {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.48);
 }
 
 .greo-voice-check {
@@ -1300,10 +1289,6 @@
 [data-theme="light"] .greo-chat-card .greo-voice-option.is-selected {
   background: color-mix(in srgb, var(--accentColor, #f97316) 13%, transparent);
   color: #0b0c10;
-}
-
-[data-theme="light"] .greo-chat-card .greo-voice-option-role {
-  color: rgba(11, 12, 16, 0.5);
 }
 
 [data-theme="light"] .greo-chat-card .greo-voice-check {

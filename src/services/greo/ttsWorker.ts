@@ -9,7 +9,7 @@ kokoroEnv.wasmPaths = import.meta.env.DEV
   ? new URL("ort-kokoro/", baseUrl).href
   : "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/";
 
-type KokoroVoiceId = "af_heart" | "af_nicole" | "am_michael" | "am_adam";
+type KokoroVoiceId = "af_heart" | "am_fenrir";
 
 interface SpeakRequest {
   type: "speak";

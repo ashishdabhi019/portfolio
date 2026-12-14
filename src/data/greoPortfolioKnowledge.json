@@ -238,6 +238,11 @@
       "answer": "Yes — 100% remote across time zones using async tools like Slack, Notion, Loom, and GitHub, alongside availability in Gujarat, India."
     },
     {
+      "id": "faq-creator",
+      "question": "Who created and built Greo?",
+      "answer": "Greo was created and built by Ashish Dabhi as his personal AI assistant on ashishdabhi.in (not by Hugging Face, Alibaba, Qwen, or OpenAI)."
+    },
+    {
       "id": "faq-contact",
       "question": "How can a recruiter or client contact Ashish?",
       "answer": "Email ashishdabhi2003@gmail.com, call +91 93282 32215, use the Book an Appointment form on ashishdabhi.in, or connect via LinkedIn (linkedin.com/in/ashish-dabhi-6549b8289/) and GitHub (github.com/ashishdabhi019)."

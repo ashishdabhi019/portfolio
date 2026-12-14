@@ -1007,13 +1007,8 @@ export default function GreoChatModal({ isOpen, onClose }: GreoChatModalProps) {
                       }}
                       data-cursor="disable"
                     >
-                      <span className="greo-voice-option-main">
-                        <span className="greo-voice-option-name">
-                          {option.name}
-                        </span>
-                        <span className="greo-voice-option-role">
-                          {option.role}
-                        </span>
+                      <span className="greo-voice-option-name">
+                        {option.name}
                       </span>
                       {selected && (
                         <Check

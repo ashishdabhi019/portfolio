@@ -14,7 +14,7 @@ Live site: [ashishdabhi.in](https://www.ashishdabhi.in)
 - **On-Device Greo AI (100% Client-Side, Zero Paid APIs):**
   - **Local LLM (`WebLLM` & `Transformers.js`):** Automatically selects WebGPU Qwen3 / Qwen2.5 quantized models on capable GPUs or compact WASM fallbacks on lower-memory devices via Web Workers (`webllmWorker.ts`, `transformersWorker.ts`). Models download lazily only when Greo opens.
   - **Speech-to-Text (`Whisper`):** English dictation waveform and local Whisper recognition (`small.en` / `base.en` / `tiny.en`) initialized only when the microphone is activated (`sttWorker.ts`).
-  - **Text-to-Speech (`Kokoro-82M`):** Streaming sentence-level voice playback using `onnx-community/Kokoro-82M-v1.0-ONNX` (`Heart` and `Michael` voices) with WebGPU acceleration and WASM `q8` fallback (`ttsWorker.ts`).
+  - **Text-to-Speech (`Kokoro-82M`):** Streaming sentence-level voice playback using `onnx-community/Kokoro-82M-v1.0-ONNX` (`Heart` and `Fenrir` voices) with WebGPU acceleration and WASM `q8` fallback (`ttsWorker.ts`).
   - **Grounded Portfolio Knowledge:** BM25 snippet retrieval over verified project, career, education, and skill data (`src/data/greoPortfolioKnowledge.json`) with a 15-minute active session window that starts clean on page refresh.
 
 ---
