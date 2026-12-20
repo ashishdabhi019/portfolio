@@ -94,7 +94,6 @@
 
 .about-word {
   display: inline;
-  will-change: opacity;
 }
 
 .about-statement .about-word--accent {

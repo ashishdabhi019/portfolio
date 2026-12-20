@@ -69,33 +69,45 @@ const About = () => {
       return;
     }
 
+    let isActive = true;
+
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        words,
-        {
-          opacity: (_idx: number, target: HTMLElement) =>
-            target.dataset.accent === "true" ? 0.58 : 0.3,
+      // Explicit timeline (without invalidateOnRefresh) prevents GSAP from resetting
+      // future staggered words back to opacity 1 when ScrollTrigger refreshes mid-load.
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: statementEl,
+          start: "top 86%",
+          end: "bottom 54%",
+          scrub: 0.35,
         },
-        {
-          opacity: 1,
-          ease: "none",
-          stagger: 0.08,
-          scrollTrigger: {
-            trigger: statementEl,
-            start: "top 86%",
-            end: "bottom 54%",
-            scrub: 0.35,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
+      });
+
+      words.forEach((word, index) => {
+        const startOpacity = word.dataset.accent === "true" ? 0.58 : 0.3;
+        tl.fromTo(
+          word,
+          { opacity: startOpacity },
+          { opacity: 1, duration: 0.5, ease: "none" },
+          index * 0.08
+        );
+      });
     }, sectionEl);
 
     const rafId = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
+      if (isActive) {
+        ScrollTrigger.refresh();
+      }
+    });
+
+    document.fonts?.ready?.then(() => {
+      if (isActive) {
+        ScrollTrigger.refresh();
+      }
     });
 
     return () => {
+      isActive = false;
       window.cancelAnimationFrame(rafId);
       ctx.revert();
     };
