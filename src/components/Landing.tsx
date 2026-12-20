@@ -48,14 +48,6 @@ const Landing = () => {
 
       <div className="landing-inner">
         <div className="landing-main-block">
-          {/* Eyebrow Role Badge */}
-          <div className="landing-eyebrow hero-stagger">
-            <span className="landing-eyebrow-dot" aria-hidden="true" />
-            <span className="landing-eyebrow-text">
-              ASHISH DABHI · AI / ML &amp; FULL-STACK ENGINEER
-            </span>
-          </div>
-
           {/* Strict 2-Line Editorial Display Headline on Desktop */}
           <h1 className="landing-headline hero-stagger">
             <span className="landing-headline-top">Building</span>

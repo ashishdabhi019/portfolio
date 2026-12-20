@@ -463,7 +463,7 @@
   letter-spacing: 0.12em;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   line-height: 1;
   white-space: nowrap; /* Strictly keeps icon & text on the exact same line */
   cursor: default;
@@ -481,8 +481,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 21px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
   line-height: 1;
   overflow: visible;
@@ -490,8 +490,8 @@
 }
 
 .career-lordicon-svg {
-  width: 18px;
-  height: 21px;
+  width: 14px;
+  height: 14px;
   display: block;
   overflow: visible;
 }
