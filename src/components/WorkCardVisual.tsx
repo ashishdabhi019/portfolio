@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { MockupVariant } from "../data/projectsData";
+import OpticIdStoreCanvas from "./OpticIdStoreCanvas";
 import greoLogoWhite from "../assets/logo_white.png";
 import "./styles/WorkCardVisual.css";
 
@@ -1173,6 +1174,18 @@ export default function WorkCardVisual({ variant }: { variant: MockupVariant }) 
               </div>
             </div>
           </div>
+        </div>
+      );
+
+    case "opticid":
+      return (
+        <div className="wp-mockup wp-mockup--opticid" aria-hidden="true">
+          <div className="wp-oc-status">
+            <span className="wp-bf-live-dot" />
+            <span>OPTICID · CROSS-CAMERA RE-ID</span>
+          </div>
+
+          <OpticIdStoreCanvas />
         </div>
       );
 

@@ -64,7 +64,7 @@ function buildLocalDocs(): LocalKnowledgeDoc[] {
     id: "portfolio-metrics",
     section: "metrics",
     title: "Verified Metrics",
-    text: `${metrics.projects_delivered} projects across ${metrics.core_technologies} technologies, ${metrics.years_experience} years experience. Benchmarks: ${metrics.peak_cv_precision}, ${metrics.spam_model_accuracy}, ${metrics.codelens_sql_fp_reduction}.`,
+    text: `${metrics.projects_delivered} projects across ${metrics.core_technologies} technologies, ${metrics.years_experience} years experience. Benchmarks: ${metrics.peak_cv_precision}, ${metrics.opticid_cross_cam_accuracy}, ${metrics.spam_model_accuracy}, ${metrics.codelens_sql_fp_reduction}.`,
     keywords: ["metrics", "stats", "numbers", "accuracy", "precision", "years"],
   });
 
@@ -145,7 +145,7 @@ function buildLocalDocs(): LocalKnowledgeDoc[] {
 const LOCAL_DOCS = buildLocalDocs();
 
 const PORTFOLIO_CUE_PATTERN =
-  /\b(ashish|asish|asis|aashish|ashis|dabhi|davi|dabi|dhavi|portfolio|lumina|codelens|luma|greo|drytis|stackyzer|firststep|firststepai|crate|testio|mailguard|buzzflow|intellidoc|bottle|smoke|jetson|resume|contact|email|phone|linkedin|github|hire|freelance|remote|experience|work|worked|project|projects|education|eduycation|educational|academic|study|studied|studies|college|university|school|degree|bachelor|master|postgraduate|graduate|graduated|iit|skills|tech|stack|career|background|bio|ahmedabad|gujarat|he|his|him)\b/iu;
+  /\b(ashish|asish|asis|aashish|ashis|dabhi|davi|dabi|dhavi|portfolio|lumina|codelens|luma|greo|drytis|stackyzer|firststep|firststepai|crate|testio|mailguard|buzzflow|intellidoc|opticid|cross[\s_-]?camera|cross_camera_tracking|botsort|osnet|reid|re[\s_-]?id|yolo11|yolov11|bottle|smoke|jetson|resume|contact|email|phone|linkedin|github|hire|freelance|remote|experience|work|worked|project|projects|education|eduycation|educational|academic|study|studied|studies|college|university|school|degree|bachelor|master|postgraduate|graduate|graduated|iit|skills|tech|stack|career|background|bio|ahmedabad|gujarat|he|his|him)\b/iu;
 
 const SELF_ORIGIN_CUE_PATTERN =
   /\b(?:who\s+(?:are|is|made|make|makes|built|build|builds|created|create|creates|developed|develop|develops|designed|design|trains?|trained|owns?)\s+(?:you|u|this|greo|the\s+(?:ai|assistant|bot|chatbot))|what\s+(?:are\s+(?:you|u)|is\s+your\s+name)|(?:made|built|created|developed|designed)\s+(?:by|for)\s+(?:whom|who|hugging\s*face|huggingface|alibaba|qwen|openai)|your\s+(?:creator|maker|developer|author|owner|origin|name)|whose\s+(?:ai|assistant|bot|chatbot|model)|who\s+(?:is\s+)?greo)\b/iu;
@@ -188,7 +188,7 @@ export function shouldInjectPortfolioContext(query: string): boolean {
 }
 
 const SPECIFIC_PORTFOLIO_TOPIC_PATTERN =
-  /\b(project|projects|education|academic|college|degree|study|studied|school|experience|career|work|worked|job|company|drytis|stackyzer|lumina|luma|codelens|firststep|testio|mailguard|skills|stack|tech|contact|email|phone|linkedin|github|resume|hire|freelance|remote|metrics|accuracy|what else)\b/iu;
+  /\b(project|projects|education|academic|college|degree|study|studied|school|experience|career|work|worked|job|company|drytis|stackyzer|lumina|luma|codelens|opticid|cross[\s_-]?camera|firststep|testio|mailguard|skills|stack|tech|contact|email|phone|linkedin|github|resume|hire|freelance|remote|metrics|accuracy|what else)\b/iu;
 
 export function isFocusedCreatorQuery(query: string): boolean {
   return SELF_ORIGIN_CUE_PATTERN.test(query) && !SPECIFIC_PORTFOLIO_TOPIC_PATTERN.test(query);

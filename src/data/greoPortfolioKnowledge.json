@@ -18,10 +18,11 @@
     "resume_url": "https://www.ashishdabhi.in/Ashish_Dabhi_Resume.pdf"
   },
   "metrics": {
-    "projects_delivered": "12+",
+    "projects_delivered": "13+",
     "core_technologies": "25+",
     "years_experience": "2+",
     "peak_cv_precision": "98.4% (Bottle Detection)",
+    "opticid_cross_cam_accuracy": "95.33% validation cross-camera ID accuracy (+14.4pp over raw baseline on held-out split)",
     "spam_model_accuracy": "95% (MailGuard AI)",
     "codelens_sql_fp_reduction": "Reduced SQL false positives from 10 to 0"
   },
@@ -95,7 +96,7 @@
       "LoRA"
     ],
     "llms": ["Qwen 3", "Gemma 3", "Phi-2", "GPT-4o", "Claude 3"],
-    "voice_and_vision": ["YOLOv8", "OpenCV", "LiveKit", "Whisper", "Faster-Whisper", "Piper TTS"],
+    "voice_and_vision": ["YOLOv11", "YOLOv8", "BoT-SORT", "OSNet-AIN", "OpenCV", "ONNX Runtime", "LiveKit", "Whisper", "Faster-Whisper", "Piper TTS"],
     "automation_and_devops": ["n8n", "Zapier", "Docker", "Linux", "NVIDIA Jetson", "MQTT / IoT", "Git", "GitHub", "Vercel"],
     "databases": ["PostgreSQL", "MongoDB", "SQLite"]
   },
@@ -224,6 +225,17 @@
       "metric": "Local LLM Workspace",
       "summary": "Privacy-first full-stack conversational workspace running local Ollama LLMs with streamed tokens and session memory.",
       "github": "https://github.com/ashishdabhi019"
+    },
+    {
+      "id": "opticid-cross-camera-tracking",
+      "title": "OpticID (Cross-Camera Tracking)",
+      "year": "2026",
+      "category": "Computer Vision · Re-ID",
+      "tech": ["Python", "PyTorch", "YOLOv11", "BoT-SORT", "TorchReID (OSNet-AIN)", "ONNX Runtime", "OpenCV", "NumPy", "SciPy", "React", "Vite"],
+      "metric": "95.33% cross-camera identity accuracy (0 false merges, 92.73% IDF1; +14.4pp over raw tracking on held-out test split)",
+      "summary": "Multi-camera person detection, BoT-SORT tracking, and constrained OSNet-AIN re-identification platform assigning consistent Global IDs across non-overlapping cameras with an interactive annotation studio, one-click model retraining, and live MJPEG dashboard.",
+      "details": "Pipeline runs YOLOv11m detection (97.27%-97.93% F1), FPS-scaled BoT-SORT tracking, quality-gated 512-d OSNet-AIN x1.0 embeddings with flip-TTA and dual-part HSV clothing vetoes, appearance-drop tracklet purifying across 1,599 tracklets into 497 GIDs, constrained Chamfer association, interactive bbox + GID annotation (AnnotateAndTrainView.jsx), and one-click fine-tuning (trainer.py).",
+      "github": "https://github.com/ashishdabhi019/cross_camera_tracking"
     }
   ],
   "faq": [

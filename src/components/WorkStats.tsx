@@ -12,7 +12,7 @@ interface StatItem {
 
 const PORTFOLIO_STATS: StatItem[] = [
   {
-    value: 12,
+    value: 13,
     suffix: "+",
     label: "PROJECTS DELIVERED",
   },

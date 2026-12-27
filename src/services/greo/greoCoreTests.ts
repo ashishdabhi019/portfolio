@@ -69,6 +69,10 @@ assert.ok(
 const codelens = retrievePortfolioSnippets("What did Ashish do on CodeLens AI?", 3);
 assert.ok(codelens.some((d) => d.text.includes("10 to 0")));
 
+const opticid = retrievePortfolioSnippets("Tell me about OpticID cross camera tracking and annotation studio", 3);
+assert.equal(shouldInjectPortfolioContext("Tell me about OpticID cross_camera_tracking"), true);
+assert.ok(opticid.some((d) => d.text.includes("95.33%")));
+
 const edu = retrievePortfolioSnippets("What about his education and college?", 3);
 assert.ok(edu.some((d) => d.text.includes("L.J. Institute of Engineering and Technology College")));
 

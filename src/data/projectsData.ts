@@ -15,7 +15,8 @@ export type MockupVariant =
   | "cratetracker"
   | "testio"
   | "mlsuite"
-  | "codelens";
+  | "codelens"
+  | "opticid";
 
 export interface ProjectItem {
   num: string;
@@ -304,6 +305,39 @@ export const ALL_PROJECTS: ProjectItem[] = [
     year: "2026",
     mockup: "codelens",
     link: "https://github.com/ashishdabhi019",
+  },
+  {
+    num: "13",
+    id: "opticid-cross-camera-tracking",
+    title: "OpticID",
+    category: "Computer Vision · Re-ID",
+    filterGroup: "Computer Vision",
+    filterGroups: ["Computer Vision", "Full-Stack & ML"],
+    tagline:
+      "Multi-camera person tracking & Re-ID platform achieving 95.33% cross-camera identity accuracy with interactive annotation studio & live dashboard.",
+    description:
+      "End-to-end multi-camera detection, tracking, and cross-camera re-identification system (cross_camera_tracking) assigning consistent Global IDs (GIDs) across blind non-overlapping camera gaps (storefront, aisle & entrance cameras) with local inference. Combines YOLOv11m + BoT-SORT tracking, quality-gated 512-d OSNet-AIN x1.0 embeddings with flip-TTA and dual-part HSV clothing vetoes, appearance-drop tracklet purifying, constrained global association, an interactive bbox + GID annotation studio, one-click OSNet-AIN fine-tuning with automated benchmarking, and a real-time React + Python REST/MJPEG monitoring dashboard.",
+    tools: [
+      "Python",
+      "PyTorch",
+      "YOLOv11",
+      "BoT-SORT",
+      "OSNet-AIN",
+      "OpenCV",
+      "ONNX Runtime",
+      "React",
+      "Vite",
+    ],
+    highlights: [
+      "95.33% cross-camera identity accuracy (92.73% IDF1, 0 cross-camera false merges) on validation and +14.4pp over raw tracking (86.44% vs 72.03%) on held-out 4-camera footage",
+      "97.27%–97.93% person detection F1 (YOLOv11m), FPS-scaled BoT-SORT single-camera tracking & mid-track appearance-drop tracklet purifying across 1,599 tracklets → 497 GIDs",
+      "Quality-gated OSNet-AIN x1.0 Re-ID (flip-TTA) with upper/lower HSV color vetoes, same-camera overlap cannot-link rules, Chamfer multi-prototype scoring & anti-chaining pair floors",
+      "Built-in OpticID Dashboard & Annotation Studio (dashboard_api.py, AnnotateAndTrainView.jsx, trainer.py) with live MJPEG monitoring, model pre-labeling, YOLO/Re-ID export & 1-click retraining",
+    ],
+    metric: "95.33% ID Acc",
+    year: "2026",
+    mockup: "opticid",
+    link: "https://github.com/ashishdabhi019/cross_camera_tracking",
   },
 ];
 
